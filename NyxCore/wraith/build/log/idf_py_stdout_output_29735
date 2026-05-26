@@ -1,0 +1,100 @@
+Command: /home/robotics_lab/.espressif/python_env/idf6.1_py3.10_env/bin/python /home/robotics_lab/esp-idf/tools/idf_monitor.py -p /dev/ttyUSB0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/robotics_lab/Developer/Nyxcore/wraith/build/wraith.elf /home/robotics_lab/Developer/Nyxcore/wraith/build/bootloader/bootloader.elf -m '/home/robotics_lab/.espressif/python_env/idf6.1_py3.10_env/bin/python' '/home/robotics_lab/esp-idf/tools/idf.py'
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3920
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-2938-g12f36a021f 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time May 25 2026 15:31:21[0m
+[0;32mI (28) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1c604h (116228) map[0m
+[0;32mI (129) esp_image: segment 1: paddr=0002c62c vaddr=3ffb0000 size=039ech ( 14828) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=9f794h (653204) map[0m
+[0;32mI (368) esp_image: segment 3: paddr=000cf7bc vaddr=3ffb39ec size=01920h (  6432) load[0m
+[0;32mI (371) esp_image: segment 4: paddr=000d10e4 vaddr=40080000 size=15704h ( 87812) load[0m
+[0;32mI (408) esp_image: segment 5: paddr=000e67f0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (419) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (419) boot: Disabling RNG early entropy source...[0m
+[0;32mI (430) cpu_start: Multicore app[0m
+[0;32mI (438) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (438) cpu_start: Pro cpu start user code[0m
+[0;32mI (438) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (440) app_init: Application information:[0m
+[0;32mI (444) app_init: Project name:     wraith[0m
+[0;32mI (448) app_init: App version:      1[0m
+[0;32mI (451) app_init: Compile time:     May 25 2026 15:31:25[0m
+[0;32mI (456) app_init: ELF file SHA256:  eb6cad2f6...[0m
+[0;32mI (461) app_init: ESP-IDF:          v6.1-dev-2938-g12f36a021f[0m
+[0;32mI (466) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (470) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (474) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (478) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (484) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (489) heap_init: At 3FFBEDD0 len 00021230 (132 KiB): DRAM[0m
+[0;32mI (494) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (500) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (505) heap_init: At 40095704 len 0000A8FC (42 KiB): IRAM[0m
+[0;33mW (512) spi_flash: Detected boya flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_BOYA_CHIP` in menuconfig[0m
+[0;32mI (524) spi_flash: detected chip: generic[0m
+[0;32mI (527) spi_flash: flash io: dio[0m
+[0;33mW (530) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (544) main_task: Started on CPU0[0m
+[0;32mI (554) main_task: Calling app_main()[0m
+[0;32mI (584) wifi_station_netif: ESP_WIFI_MODE_STA[0m
+[0;32mI (604) wifi:wifi driver task: 3ffc7394, prio:23, stack:6656, core=0[0m
+[0;32mI (624) wifi:wifi firmware version: 44738b4[0m
+[0;32mI (624) wifi:wifi certification version: v7.0[0m
+[0;32mI (624) wifi:config NVS flash: enabled[0m
+[0;32mI (624) wifi:config nano formatting: disabled[0m
+[0;32mI (624) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (634) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (634) wifi:Init management short buffer num: 32[0m
+[0;32mI (634) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (644) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (644) wifi:Init static rx buffer num: 10[0m
+[0;32mI (654) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (654) wifi_init: rx ba win: 6[0m
+[0;32mI (654) wifi_init: accept mbox: 6[0m
+[0;32mI (664) wifi_init: tcpip mbox: 32[0m
+[0;32mI (664) wifi_init: udp mbox: 6[0m
+[0;32mI (664) wifi_init: tcp mbox: 6[0m
+[0;32mI (664) wifi_init: tcp tx win: 5760[0m
+[0;32mI (674) wifi_init: tcp rx win: 5760[0m
+[0;32mI (674) wifi_init: tcp mss: 1440[0m
+[0;32mI (674) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (684) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (684) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (694) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06[0m
+[0;32mI (774) wifi:mode : sta (e4:65:b8:e6:f7:18)[0m
+[0;32mI (774) wifi:enable tsf[0m
+[0;32mI (774) wifi_station_netif: wifi_init_sta finished.[0m
+[0;32mI (3204) wifi_station_netif: retry to connect to the AP[0m
+[0;32mI (3204) wifi_station_netif: connect to the AP fail[0m
+[0;32mI (5624) wifi_station_netif: retry to connect to the AP[0m
+[0;32mI (5624) wifi_station_netif: connect to the AP fail[0m
+[0;32mI (8034) wifi_station_netif: retry to connect to the AP[0m
+[0;32mI (8034) wifi_station_netif: connect to the AP fail[0m
+[0;32mI (10454) wifi_station_netif: retry to connect to the AP[0m
+[0;32mI (10454) wifi_station_netif: connect to the AP fail[0m
+[0;32mI (12874) wifi_station_netif: retry to connect to the AP[0m
+[0;32mI (12874) wifi_station_netif: connect to the AP fail[0m
+[0;32mI (15294) wifi_station_netif: connect to the AP fail[0m
+[0;32mI (15294) wifi_station_netif: Failed to connect to SSID:Sahil's galaxy, password:Sahil#115[0m
+[0;32mI (15294) main_task: Returned from app_main()[0m
+Failed status on line 166: 1. Aborting.

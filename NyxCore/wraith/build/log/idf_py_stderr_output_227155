@@ -1,0 +1,14 @@
+Command: /home/robotics_lab/.espressif/python_env/idf6.1_py3.10_env/bin/python /home/robotics_lab/esp-idf/tools/idf_monitor.py -p /dev/ttyUSB0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/robotics_lab/Developer/Nyxcore/wraith/build/wraith.elf /home/robotics_lab/Developer/Nyxcore/wraith/build/bootloader/bootloader.elf -m '/home/robotics_lab/.espressif/python_env/idf6.1_py3.10_env/bin/python' '/home/robotics_lab/esp-idf/tools/idf.py'
+[0;33m--- esp-idf-monitor 1.9.0 on /dev/ttyUSB0 115200[0m
+[0;33m--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H[0m
+[0m--- 0x40080400: [0;33m_invalid_pc_placeholder[0m[0m at [0;32m/home/robotics_lab/esp-idf/components/xtensa/xtensa_vectors.S[0m[0m:[1;31m2259[0m
+[0m--- 0x40080644: [0;33mcall_start_cpu0[0m[0m at [0;32m/home/robotics_lab/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x40080400: [0;33m_invalid_pc_placeholder[0m[0m at [0;32m/home/robotics_lab/esp-idf/components/xtensa/xtensa_vectors.S[0m[0m:[1;31m2259[0m
+[0m--- 0x40080644: [0;33mcall_start_cpu0[0m[0m at [0;32m/home/robotics_lab/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x400d3ab2: [0;33mpanic_handler[0m[0m at [0;32m/home/robotics_lab/esp-idf/components/esp_system/port/panic_handler.c[0m[0m:[1;31m166[0m
+[0m--- 0x40081a35: [0;33mxt_unhandled_exception[0m[0m at [0;32m/home/robotics_lab/esp-idf/components/esp_system/port/panic_handler.c[0m[0m:[1;31m301[0m
+[0m--- 0x40080400: [0;33m_invalid_pc_placeholder[0m[0m at [0;32m/home/robotics_lab/esp-idf/components/xtensa/xtensa_vectors.S[0m[0m:[1;31m2259[0m
+[0m--- 0x40080644: [0;33mcall_start_cpu0[0m[0m at [0;32m/home/robotics_lab/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m--- 0x400d3ab2: [0;33mpanic_handler[0m[0m at [0;32m/home/robotics_lab/esp-idf/components/esp_system/port/panic_handler.c[0m[0m:[1;31m166[0m
+[0m--- 0x40081a35: [0;33mxt_unhandled_exception[0m[0m at [0;32m/home/robotics_lab/esp-idf/components/esp_system/port/panic_handler.c[0m[0m:[1;31m301[0m
+[0m

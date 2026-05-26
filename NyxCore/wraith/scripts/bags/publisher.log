@@ -1,0 +1,45 @@
+[INFO] [1779792050.862654036] [live_fault_campaign_publisher]: Live fault campaign started (1Hz).
+[INFO] [1779792051.860646177] [live_fault_campaign_publisher]: campaign_t=0s
+[INFO] [1779792056.860822222] [live_fault_campaign_publisher]: campaign_t=5s
+[INFO] [1779792061.860310532] [live_fault_campaign_publisher]: campaign_t=10s
+[INFO] [1779792066.859335756] [live_fault_campaign_publisher]: campaign_t=15s
+[INFO] [1779792071.859184582] [live_fault_campaign_publisher]: campaign_t=20s
+[INFO] [1779792076.859225483] [live_fault_campaign_publisher]: campaign_t=25s
+[INFO] [1779792081.859084734] [live_fault_campaign_publisher]: campaign_t=30s
+[INFO] [1779792086.860270660] [live_fault_campaign_publisher]: campaign_t=35s
+[INFO] [1779792091.860056052] [live_fault_campaign_publisher]: campaign_t=40s
+[INFO] [1779792096.860274653] [live_fault_campaign_publisher]: campaign_t=45s
+[INFO] [1779792101.860701627] [live_fault_campaign_publisher]: campaign_t=50s
+[INFO] [1779792106.860964685] [live_fault_campaign_publisher]: campaign_t=55s
+[INFO] [1779792111.860173672] [live_fault_campaign_publisher]: campaign_t=60s
+[INFO] [1779792116.859103638] [live_fault_campaign_publisher]: campaign_t=65s
+[INFO] [1779792121.858308343] [live_fault_campaign_publisher]: campaign_t=70s
+Traceback (most recent call last):
+  File "/home/robotics_lab/Developer/Nyxcore/wraith/scripts/live_fault_campaign_publisher.py", line 106, in main
+    rclpy.spin(n)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+    executor.spin_once()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 808, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 797, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 780, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/robotics_lab/Developer/Nyxcore/wraith/scripts/live_fault_campaign_publisher.py", line 115, in <module>
+    main(sys.argv)
+  File "/home/robotics_lab/Developer/Nyxcore/wraith/scripts/live_fault_campaign_publisher.py", line 111, in main
+    rclpy.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+    return context.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241

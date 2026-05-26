@@ -1,0 +1,1879 @@
+Command: ninja all
+-- GLOB mismatch!
+Configuration Report               
+ ───────────────────────────────── 
+   Parser Version: 1               
+   Verbosity: default              
+   Defaults policy: sdkconfig      
+   Status: Finished successfully   
+                                   
+ ───────────────────────────────── 
+Cloning into 'src/ament_cmake'...
+Cloning into 'src/Micro-XRCE-DDS-Client'...
+Cloning into 'src/ament_lint'...
+Cloning into 'src/rmw_microxrcedds'...
+Cloning into 'src/ament_package'...
+Cloning into 'src/micro-CDR'...
+Cloning into 'src/googletest'...
+Cloning into 'src/rcl'...
+Cloning into 'src/ament_cmake_ros'...
+Cloning into 'src/ament_index'...
+Cloning into 'src/rclc'...
+--- stderr: gtest_vendor
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    BUILD_TESTING
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: gmock_vendor
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    BUILD_TESTING
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_core
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_export_include_directories
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_libraries
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_export_libraries
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_python
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_export_link_flags
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_export_definitions
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_include_directories
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_version
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_export_dependencies
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_export_interfaces
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_export_targets
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_target_dependencies
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+Cloning into 'src/rcutils'...
+--- stderr: ament_cmake_test
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_lint_auto
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_gtest
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_pytest
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_vendor_package
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_lint_cmake
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_nose
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_google_benchmark
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_gmock
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_copyright
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_cpplint
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+Cloning into 'src/micro_ros_msgs'...
+--- stderr: ament_cmake_xmllint
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_flake8
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_clang_format
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_uncrustify
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_pclint
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_cppcheck
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_pycodestyle
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_pep257
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_clang_tidy
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_mypy
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_auto
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_pyflakes
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_lint_common
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+--- stderr: ament_cmake_ros
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_C_COMPILER
+
+
+---
+Cloning into 'src/rosidl_typesupport'...
+Cloning into 'src/rosidl_typesupport_microxrcedds'...
+Cloning into 'src/rosidl'...
+Cloning into 'src/rmw'...
+Cloning into 'src/rcl_interfaces'...
+Cloning into 'src/rosidl_defaults'...
+Cloning into 'src/unique_identifier_msgs'...
+Cloning into 'src/common_interfaces'...
+Cloning into 'src/example_interfaces'...
+Cloning into 'src/test_interface_files'...
+Cloning into 'src/rmw_implementation'...
+Cloning into 'src/rcl_logging'...
+Cloning into 'src/ros2_tracing'...
+warning: redirecting to https://gitlab.com/ros-tracing/ros2_tracing.git/
+Cloning into 'src/micro_ros_utilities'...
+touch: cannot touch 'src/rcl_logging/rcl_logging_log4cxx/COLCON_IGNORE': No such file or directory
+--- stderr: rcutils
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/find.c:21:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/include/rcutils/error_handling.h:28,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/error_handling.c:22:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/assert.h:15:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   15 | #include_next <assert.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/include/rcutils/error_handling.h:32:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/filesystem.c:22:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/include/rcutils/error_handling.h:28,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/char_array.c:16:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/assert.h:15:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   15 | #include_next <assert.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/error_handling.c:35:
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/./error_handling_helpers.h: In function '__rcutils_convert_uint64_t_into_c_str':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/./error_handling_helpers.h:109:48: warning: unused parameter 'number' [-Wunused-parameter]
+  109 | __rcutils_convert_uint64_t_into_c_str(uint64_t number, char * buffer, size_t buffer_size)
+      |                                       ~~~~~~~~~^~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/./error_handling_helpers.h:109:63: warning: unused parameter 'buffer' [-Wunused-parameter]
+  109 | __rcutils_convert_uint64_t_into_c_str(uint64_t number, char * buffer, size_t buffer_size)
+      |                                                        ~~~~~~~^~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/./error_handling_helpers.h:109:78: warning: unused parameter 'buffer_size' [-Wunused-parameter]
+  109 | __rcutils_convert_uint64_t_into_c_str(uint64_t number, char * buffer, size_t buffer_size)
+      |                                                                       ~~~~~~~^~~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/./error_handling_helpers.h: In function '__rcutils_format_error_string':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/./error_handling_helpers.h:142:28: warning: unused parameter 'error_string' [-Wunused-parameter]
+  142 |   rcutils_error_string_t * error_string,
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/./error_handling_helpers.h:143:33: warning: unused parameter 'error_state' [-Wunused-parameter]
+  143 |   const rcutils_error_state_t * error_state)
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/error_handling.c: In function '__format_overwriting_error_state_message':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/error_handling.c:137:14: warning: initializer-string for array of 'char' truncates NUL terminator but destination lacks 'nonstring' attribute (2 chars into 1 available) [-Wunterminated-string-initialization]
+  137 |       .str = "\0"
+      |              ^~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/error_handling.c: In function 'rcutils_set_error_state':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/error_handling.c:219:12: warning: initializer-string for array of 'char' truncates NUL terminator but destination lacks 'nonstring' attribute (2 chars into 1 available) [-Wunterminated-string-initialization]
+  219 |     .str = "\0"
+      |            ^~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/error_handling.c: In function 'rcutils_get_error_string':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/error_handling.c:240:38: warning: initializer-string for array of 'char' is too long (14 chars into 1 available)
+  240 |     return (rcutils_error_string_t) {"error not set"};  // NOLINT(readability/braces)
+      |                                      ^~~~~~~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/error_handling.c:240:38: note: (near initialization for '(anonymous).str')
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/error_handling.c: In function 'rcutils_reset_error':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/error_handling.c:257:12: warning: initializer-string for array of 'char' truncates NUL terminator but destination lacks 'nonstring' attribute (2 chars into 1 available) [-Wunterminated-string-initialization]
+  257 |     .str = "\0"
+      |            ^~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/env.c:21:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/include/rcutils/error_handling.h:32,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/array_list.c:23:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/include/rcutils/error_handling.h:32:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/./error_handling_helpers.h: At top level:
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/./error_handling_helpers.h:109:1: warning: '__rcutils_convert_uint64_t_into_c_str' defined but not used [-Wunused-function]
+  109 | __rcutils_convert_uint64_t_into_c_str(uint64_t number, char * buffer, size_t buffer_size)
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/./error_handling_helpers.h:91:1: warning: '__rcutils_reverse_str' defined but not used [-Wunused-function]
+   91 | __rcutils_reverse_str(char * string_in, size_t string_len)
+      | ^~~~~~~~~~~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/allocator.c:16:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/hash_map.c:21:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/split.c:20:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/shared_library.c:19:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/snprintf.c:27:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/logging.c:24:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/include/rcutils/error_handling.h:32,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/qsort.c:22:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/include/rcutils/error_handling.h:32,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/process.c:43:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/include/rcutils/error_handling.h:32,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/./common.h:23,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/strdup.c:25:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/include/rcutils/logging.h:22,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rcutils/include/rcutils/logging_macros.h:22,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/time_unix.c:24:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/include/rcutils/error_handling.h:32,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/./common.h:23,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/string_map.c:27:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/include/rcutils/testing/fault_injection.h:18,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/testing/fault_injection.c:15:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/include/rcutils/error_handling.h:28,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/uint8_array.c:15:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/assert.h:15:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   15 | #include_next <assert.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/include/rcutils/error_handling.h:32:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/logging.c: In function 'rcutils_get_env_var_zero_or_one':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/logging.c:130:35: warning: unused parameter 'zero_semantic' [-Wunused-parameter]
+  130 |   const char * name, const char * zero_semantic,
+      |                      ~~~~~~~~~~~~~^~~~~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/logging.c:131:16: warning: unused parameter 'one_semantic' [-Wunused-parameter]
+  131 |   const char * one_semantic)
+      |   ~~~~~~~~~~~~~^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/include/rcutils/error_handling.h:32,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/string_array.c:24:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/include/rcutils/error_handling.h:32,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/include/rcutils/types/string_array.h:28,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/include/rcutils/types.h:26,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/include/rcutils/time.h:28,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/time.c:20:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/include/rcutils/stdatomic_helper.h:53,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/testing/fault_injection.c:17:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdatomic.h:7:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+    7 | #include_next <stdatomic.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/time_unix.c:42:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/time.h:11:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   11 | #include_next <time.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcutils/src/time.c:25:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/time.h:11:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   11 | #include_next <time.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: microxrcedds_client
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/Micro-XRCE-DDS-Client/src/c/util/time.c:3:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/time.h:11:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   11 | #include_next <time.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/esp-idf/components/lwip/port/esp32xx/include/sys/socket.h:15,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/Micro-XRCE-DDS-Client/src/c/profile/transport/ip/udp/udp_transport_posix_nopoll.c:5:
+/home/robotics_lab/esp-idf/components/lwip/include/lwip/sockets.h:8:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+    8 | #include_next "lwip/sockets.h"
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/esp-idf/components/lwip/port/include/lwipopts.h:15,
+                 from /home/robotics_lab/esp-idf/components/lwip/lwip/src/include/lwip/opt.h:51,
+                 from /home/robotics_lab/esp-idf/components/lwip/lwip/src/include/lwip/sockets.h:42,
+                 from /home/robotics_lab/esp-idf/components/lwip/include/lwip/sockets.h:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/sys/fcntl.h:8:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+    8 | #include_next <sys/fcntl.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/esp-idf/components/lwip/port/esp32xx/include/sys/socket.h:15,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/Micro-XRCE-DDS-Client/src/c/profile/discovery/transport/udp_transport_datagram_posix_nopoll.c:4:
+/home/robotics_lab/esp-idf/components/lwip/include/lwip/sockets.h:8:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+    8 | #include_next "lwip/sockets.h"
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/esp-idf/components/lwip/port/include/lwipopts.h:15,
+                 from /home/robotics_lab/esp-idf/components/lwip/lwip/src/include/lwip/opt.h:51,
+                 from /home/robotics_lab/esp-idf/components/lwip/lwip/src/include/lwip/inet.h:43,
+                 from /home/robotics_lab/esp-idf/components/lwip/port/include/arpa/inet.h:10,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/Micro-XRCE-DDS-Client/src/c/profile/transport/ip/ip_posix.c:18:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/sys/fcntl.h:8:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+    8 | #include_next <sys/fcntl.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/esp-idf/components/esp_hw_support/include/esp_intr_alloc.h:11,
+                 from /home/robotics_lab/esp-idf/components/esp_hw_support/include/esp_cpu.h:21,
+                 from /home/robotics_lab/esp-idf/components/esp_hw_support/include/spinlock.h:11,
+                 from /home/robotics_lab/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:48,
+                 from /home/robotics_lab/esp-idf/components/freertos/FreeRTOS-Kernel/include/freertos/portable.h:57,
+                 from /home/robotics_lab/esp-idf/components/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h:69,
+                 from /home/robotics_lab/esp-idf/components/esp_system/include/esp_task.h:24,
+                 from /home/robotics_lab/esp-idf/components/lwip/port/include/lwipopts.h:20:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/esp-idf/components/esp_hw_support/include/esp_intr_alloc.h:11,
+                 from /home/robotics_lab/esp-idf/components/esp_hw_support/include/esp_cpu.h:21,
+                 from /home/robotics_lab/esp-idf/components/esp_hw_support/include/spinlock.h:11,
+                 from /home/robotics_lab/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:48,
+                 from /home/robotics_lab/esp-idf/components/freertos/FreeRTOS-Kernel/include/freertos/portable.h:57,
+                 from /home/robotics_lab/esp-idf/components/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h:69,
+                 from /home/robotics_lab/esp-idf/components/esp_system/include/esp_task.h:24,
+                 from /home/robotics_lab/esp-idf/components/lwip/port/include/lwipopts.h:20:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/esp-idf/components/lwip/port/include/lwipopts.h:15,
+                 from /home/robotics_lab/esp-idf/components/lwip/lwip/src/include/lwip/opt.h:51,
+                 from /home/robotics_lab/esp-idf/components/lwip/lwip/src/include/lwip/sockets.h:42,
+                 from /home/robotics_lab/esp-idf/components/lwip/include/lwip/sockets.h:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/sys/fcntl.h:8:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+    8 | #include_next <sys/fcntl.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/esp-idf/components/esp_hw_support/include/esp_intr_alloc.h:11,
+                 from /home/robotics_lab/esp-idf/components/esp_hw_support/include/esp_cpu.h:21,
+                 from /home/robotics_lab/esp-idf/components/esp_hw_support/include/spinlock.h:11,
+                 from /home/robotics_lab/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:48,
+                 from /home/robotics_lab/esp-idf/components/freertos/FreeRTOS-Kernel/include/freertos/portable.h:57,
+                 from /home/robotics_lab/esp-idf/components/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h:69,
+                 from /home/robotics_lab/esp-idf/components/esp_system/include/esp_task.h:24,
+                 from /home/robotics_lab/esp-idf/components/lwip/port/include/lwipopts.h:20:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/esp-idf/components/lwip/port/esp32xx/include/sys/socket.h:15,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/Micro-XRCE-DDS-Client/src/c/profile/transport/ip/ip_posix.c:20:
+/home/robotics_lab/esp-idf/components/lwip/include/lwip/sockets.h:8:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+    8 | #include_next "lwip/sockets.h"
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/Micro-XRCE-DDS-Client/src/c/profile/transport/ip/udp/udp_transport_posix_nopoll.c:6:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/sys/time.h:25:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   25 | #include_next <sys/time.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/esp-idf/components/lwip/port/include/netdb.h:14,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/Micro-XRCE-DDS-Client/src/c/profile/transport/ip/udp/udp_transport_posix_nopoll.c:7:
+/home/robotics_lab/esp-idf/components/lwip/include/lwip/netdb.h:9:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+    9 | #include_next "lwip/netdb.h"
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/esp-idf/components/lwip/port/include/netdb.h:14,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/Micro-XRCE-DDS-Client/src/c/profile/discovery/transport/udp_transport_datagram_posix_nopoll.c:5:
+/home/robotics_lab/esp-idf/components/lwip/include/lwip/netdb.h:9:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+    9 | #include_next "lwip/netdb.h"
+      |  ^~~~~~~~~~~~
+---
+--- stderr: rmw
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rmw/rmw/src/validate_full_topic_name.c:17:
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rmw/rmw/src/validate_full_topic_name.c: In function 'rmw_validate_full_topic_name_with_size':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rmw/rmw/src/validate_full_topic_name.c:106:29: warning: array subscript has type 'char' [-Wchar-subscripts]
+  106 |       if (isdigit(topic_name[i + 1]) != 0) {
+      |                   ~~~~~~~~~~^~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rmw/rmw/src/validate_node_name.c:17:
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rmw/rmw/src/validate_node_name.c: In function 'rmw_validate_node_name_with_size':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rmw/rmw/src/validate_node_name.c:72:24: warning: array subscript has type 'char' [-Wchar-subscripts]
+   72 |   if (isdigit(node_name[0]) != 0) {
+      |               ~~~~~~~~~^~~
+---
+--- stderr: micro_ros_utilities
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/micro_ros_utilities/src/type_utilities.c:18:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/micro_ros_utilities/src/type_utilities.c: In function 'print_type_info':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/micro_ros_utilities/src/type_utilities.c:96:61: warning: format '%u' expects argument of type 'unsigned int', but argument 7 has type 'uint32_t' {aka 'long unsigned int'} [-Wformat=]
+   96 |       buffer, sizeof(buffer), "%sIntrospection for %s/%s - %u members, %zu B\n",
+      |                                                            ~^
+      |                                                             |
+      |                                                             unsigned int
+      |                                                            %lu
+......
+  100 |       members->member_count_,
+      |       ~~~~~~~~~~~~~~~~~~~~~~                                 
+      |              |
+      |              uint32_t {aka long unsigned int}
+---
+--- stderr: builtin_interfaces
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/builtin_interfaces/rosidl_typesupport_microxrcedds_c/builtin_interfaces/msg/detail/microxrcedds/duration__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/builtin_interfaces/rosidl_typesupport_microxrcedds_c/builtin_interfaces/msg/detail/microxrcedds/time__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: micro_ros_msgs
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/micro_ros_msgs/rosidl_typesupport_microxrcedds_c/micro_ros_msgs/msg/detail/microxrcedds/graph__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/micro_ros_msgs/rosidl_typesupport_microxrcedds_c/micro_ros_msgs/msg/detail/microxrcedds/entity__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/micro_ros_msgs/rosidl_typesupport_microxrcedds_c/micro_ros_msgs/msg/detail/microxrcedds/node__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: std_srvs
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_srvs/rosidl_typesupport_microxrcedds_c/std_srvs/srv/detail/microxrcedds/empty__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_srvs/rosidl_typesupport_microxrcedds_c/std_srvs/srv/detail/microxrcedds/set_bool__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_srvs/rosidl_typesupport_microxrcedds_c/std_srvs/srv/detail/microxrcedds/trigger__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: rmw_microxrcedds
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rmw_microxrcedds/rmw_microxrcedds_c/src/rmw_init.c:15:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/time.h:11:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   11 | #include_next <time.h>
+      |  ^~~~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rmw_microxrcedds/rmw_microxrcedds_c/src/rmw_microros/init_options.c: In function 'rmw_uros_options_set_udp_address':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rmw_microxrcedds/rmw_microxrcedds_c/src/rmw_microros/init_options.c:94:80: warning: 'snprintf' output may be truncated before the last format character [-Wformat-truncation=]
+   94 |     snprintf(rmw_options->impl->transport_params.agent_address, MAX_IP_LEN, "%s", ip);
+      |                                                                                ^
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rmw_microxrcedds/rmw_microxrcedds_c/src/rmw_microros/init_options.c:94:5: note: 'snprintf' output between 1 and 17 bytes into a destination of size 16
+   94 |     snprintf(rmw_options->impl->transport_params.agent_address, MAX_IP_LEN, "%s", ip);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+--- stderr: lifecycle_msgs
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/lifecycle_msgs/rosidl_typesupport_microxrcedds_c/lifecycle_msgs/msg/detail/microxrcedds/transition__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/lifecycle_msgs/rosidl_typesupport_microxrcedds_c/lifecycle_msgs/msg/detail/microxrcedds/transition_description__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/lifecycle_msgs/rosidl_typesupport_microxrcedds_c/lifecycle_msgs/msg/detail/microxrcedds/transition_event__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/lifecycle_msgs/rosidl_typesupport_microxrcedds_c/lifecycle_msgs/msg/detail/microxrcedds/state__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/lifecycle_msgs/rosidl_typesupport_microxrcedds_c/lifecycle_msgs/srv/detail/microxrcedds/get_state__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/lifecycle_msgs/rosidl_typesupport_microxrcedds_c/lifecycle_msgs/srv/detail/microxrcedds/get_available_transitions__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/lifecycle_msgs/rosidl_typesupport_microxrcedds_c/lifecycle_msgs/srv/detail/microxrcedds/change_state__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/lifecycle_msgs/rosidl_typesupport_microxrcedds_c/lifecycle_msgs/srv/detail/microxrcedds/get_available_states__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: statistics_msgs
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/statistics_msgs/rosidl_typesupport_microxrcedds_c/statistics_msgs/msg/detail/microxrcedds/metrics_message__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/statistics_msgs/rosidl_typesupport_microxrcedds_c/statistics_msgs/msg/detail/microxrcedds/statistic_data_type__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/statistics_msgs/rosidl_typesupport_microxrcedds_c/statistics_msgs/msg/detail/microxrcedds/statistic_data_point__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: action_msgs
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/action_msgs/rosidl_typesupport_microxrcedds_c/action_msgs/msg/detail/microxrcedds/goal_status_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/action_msgs/rosidl_typesupport_microxrcedds_c/action_msgs/srv/detail/microxrcedds/cancel_goal__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/action_msgs/rosidl_typesupport_microxrcedds_c/action_msgs/msg/detail/microxrcedds/goal_info__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/action_msgs/rosidl_typesupport_microxrcedds_c/action_msgs/msg/detail/microxrcedds/goal_status__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: rcl_interfaces
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rcl_interfaces/rosidl_typesupport_microxrcedds_c/rcl_interfaces/msg/detail/microxrcedds/list_parameters_result__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rcl_interfaces/rosidl_typesupport_microxrcedds_c/rcl_interfaces/msg/detail/microxrcedds/log__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rcl_interfaces/rosidl_typesupport_microxrcedds_c/rcl_interfaces/msg/detail/microxrcedds/floating_point_range__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rcl_interfaces/rosidl_typesupport_microxrcedds_c/rcl_interfaces/msg/detail/microxrcedds/parameter_descriptor__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rcl_interfaces/rosidl_typesupport_microxrcedds_c/rcl_interfaces/msg/detail/microxrcedds/integer_range__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rcl_interfaces/rosidl_typesupport_microxrcedds_c/rcl_interfaces/msg/detail/microxrcedds/parameter_event_descriptors__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rcl_interfaces/rosidl_typesupport_microxrcedds_c/rcl_interfaces/msg/detail/microxrcedds/parameter_event__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rcl_interfaces/rosidl_typesupport_microxrcedds_c/rcl_interfaces/msg/detail/microxrcedds/set_parameters_result__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rcl_interfaces/rosidl_typesupport_microxrcedds_c/rcl_interfaces/msg/detail/microxrcedds/parameter_value__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rcl_interfaces/rosidl_typesupport_microxrcedds_c/rcl_interfaces/msg/detail/microxrcedds/parameter__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rcl_interfaces/rosidl_typesupport_microxrcedds_c/rcl_interfaces/srv/detail/microxrcedds/describe_parameters__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rcl_interfaces/rosidl_typesupport_microxrcedds_c/rcl_interfaces/msg/detail/microxrcedds/parameter_type__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rcl_interfaces/rosidl_typesupport_microxrcedds_c/rcl_interfaces/srv/detail/microxrcedds/get_parameter_types__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rcl_interfaces/rosidl_typesupport_microxrcedds_c/rcl_interfaces/srv/detail/microxrcedds/get_parameters__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rcl_interfaces/rosidl_typesupport_microxrcedds_c/rcl_interfaces/srv/detail/microxrcedds/set_parameters_atomically__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rcl_interfaces/rosidl_typesupport_microxrcedds_c/rcl_interfaces/srv/detail/microxrcedds/list_parameters__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rcl_interfaces/rosidl_typesupport_microxrcedds_c/rcl_interfaces/srv/detail/microxrcedds/set_parameters__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: std_msgs
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/bool__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/byte__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/byte_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/empty__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/char__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/color_rgba__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/float32__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/float32_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/int16__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/float64__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/int32__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/header__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/int32_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/int64__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/float64_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/int16_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/int8__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/int8_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/multi_array_dimension__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/int64_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/multi_array_layout__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/u_int16_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/string__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/u_int32__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/u_int16__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/u_int8__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/u_int8_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/u_int32_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/u_int64__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/std_msgs/rosidl_typesupport_microxrcedds_c/std_msgs/msg/detail/microxrcedds/u_int64_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: actionlib_msgs
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/actionlib_msgs/rosidl_typesupport_microxrcedds_c/actionlib_msgs/msg/detail/microxrcedds/goal_status_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/actionlib_msgs/rosidl_typesupport_microxrcedds_c/actionlib_msgs/msg/detail/microxrcedds/goal_id__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/actionlib_msgs/rosidl_typesupport_microxrcedds_c/actionlib_msgs/msg/detail/microxrcedds/goal_status__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: composition_interfaces
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/composition_interfaces/rosidl_typesupport_microxrcedds_c/composition_interfaces/srv/detail/microxrcedds/load_node__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/composition_interfaces/rosidl_typesupport_microxrcedds_c/composition_interfaces/srv/detail/microxrcedds/list_nodes__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/composition_interfaces/rosidl_typesupport_microxrcedds_c/composition_interfaces/srv/detail/microxrcedds/unload_node__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: rosgraph_msgs
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rosgraph_msgs/rosidl_typesupport_microxrcedds_c/rosgraph_msgs/msg/detail/microxrcedds/node__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rosgraph_msgs/rosidl_typesupport_microxrcedds_c/rosgraph_msgs/msg/detail/microxrcedds/clock__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rosgraph_msgs/rosidl_typesupport_microxrcedds_c/rosgraph_msgs/msg/detail/microxrcedds/interface_type__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rosgraph_msgs/rosidl_typesupport_microxrcedds_c/rosgraph_msgs/msg/detail/microxrcedds/graph__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rosgraph_msgs/rosidl_typesupport_microxrcedds_c/rosgraph_msgs/msg/detail/microxrcedds/qo_s_profile__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rosgraph_msgs/rosidl_typesupport_microxrcedds_c/rosgraph_msgs/msg/detail/microxrcedds/type_hash__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rosgraph_msgs/rosidl_typesupport_microxrcedds_c/rosgraph_msgs/msg/detail/microxrcedds/service__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rosgraph_msgs/rosidl_typesupport_microxrcedds_c/rosgraph_msgs/msg/detail/microxrcedds/topic__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/rosgraph_msgs/rosidl_typesupport_microxrcedds_c/rosgraph_msgs/msg/detail/microxrcedds/action__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: example_interfaces
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/bool__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/byte__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/action/detail/microxrcedds/fibonacci__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/float32__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/byte_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/char__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/float32_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/float64__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/empty__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/int64_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/int16__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/int32__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/int16_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/float64_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/int32_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/int64__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/int8_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/int8__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/string__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/multi_array_dimension__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/multi_array_layout__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/u_int32__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/u_int8_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/u_int16__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/u_int16_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/u_int64_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/u_int32_multi_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/srv/detail/microxrcedds/set_bool__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/srv/detail/microxrcedds/add_two_ints__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/u_int8__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/u_int64__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/msg/detail/microxrcedds/w_string__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/example_interfaces/rosidl_typesupport_microxrcedds_c/example_interfaces/srv/detail/microxrcedds/trigger__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: test_msgs
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/test_msgs/rosidl_typesupport_microxrcedds_c/test_msgs/msg/detail/microxrcedds/arrays__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/test_msgs/rosidl_typesupport_microxrcedds_c/test_msgs/msg/detail/microxrcedds/bounded_plain_sequences__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/test_msgs/rosidl_typesupport_microxrcedds_c/test_msgs/msg/detail/microxrcedds/basic_types__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/test_msgs/rosidl_typesupport_microxrcedds_c/test_msgs/msg/detail/microxrcedds/bounded_sequences__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/test_msgs/rosidl_typesupport_microxrcedds_c/test_msgs/msg/detail/microxrcedds/multi_nested__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/test_msgs/rosidl_typesupport_microxrcedds_c/test_msgs/msg/detail/microxrcedds/defaults__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/test_msgs/rosidl_typesupport_microxrcedds_c/test_msgs/msg/detail/microxrcedds/empty__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/test_msgs/rosidl_typesupport_microxrcedds_c/test_msgs/msg/detail/microxrcedds/constants__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/test_msgs/rosidl_typesupport_microxrcedds_c/test_msgs/msg/detail/microxrcedds/nested__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/test_msgs/rosidl_typesupport_microxrcedds_c/test_msgs/msg/detail/microxrcedds/unbounded_sequences__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/test_msgs/rosidl_typesupport_microxrcedds_c/test_msgs/srv/detail/microxrcedds/arrays__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/test_msgs/rosidl_typesupport_microxrcedds_c/test_msgs/action/detail/microxrcedds/fibonacci__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/test_msgs/rosidl_typesupport_microxrcedds_c/test_msgs/srv/detail/microxrcedds/basic_types__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/test_msgs/rosidl_typesupport_microxrcedds_c/test_msgs/action/detail/microxrcedds/nested_message__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/test_msgs/rosidl_typesupport_microxrcedds_c/test_msgs/msg/detail/microxrcedds/builtins__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/test_msgs/rosidl_typesupport_microxrcedds_c/test_msgs/msg/detail/microxrcedds/strings__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/test_msgs/rosidl_typesupport_microxrcedds_c/test_msgs/msg/detail/microxrcedds/w_strings__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/test_msgs/rosidl_typesupport_microxrcedds_c/test_msgs/srv/detail/microxrcedds/empty__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: geometry_msgs
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/accel_stamped__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/inertia__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/accel__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/accel_with_covariance_stamped__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/accel_with_covariance__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/inertia_stamped__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/point__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/point_stamped__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/point32__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/polygon__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/polygon_instance__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/polygon_stamped__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/polygon_instance_stamped__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/pose_stamped__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/pose2_d__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/pose_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/pose_with_covariance__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/pose__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/transform__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/quaternion_stamped__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/pose_with_covariance_stamped__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/quaternion__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/transform_stamped__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/twist_stamped__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/twist_with_covariance__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/twist__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/vector3_stamped__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/twist_with_covariance_stamped__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/vector3__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/wrench_stamped__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/velocity_stamped__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/geometry_msgs/rosidl_typesupport_microxrcedds_c/geometry_msgs/msg/detail/microxrcedds/wrench__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: rcl
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/rmw_implementation_identifier_check.c:20:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/network_flow_endpoints.c: In function '__validate_network_flow_endpoint_array':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/network_flow_endpoints.c:43:22: warning: variable 'error_string' set but not used [-Wunused-but-set-variable]
+   43 |   rmw_error_string_t error_string;
+      |                      ^~~~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/network_flow_endpoints.c: In function 'rcl_publisher_get_network_flow_endpoints':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/network_flow_endpoints.c:75:22: warning: variable 'error_string' set but not used [-Wunused-but-set-variable]
+   75 |   rmw_error_string_t error_string;
+      |                      ^~~~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/network_flow_endpoints.c: In function 'rcl_subscription_get_network_flow_endpoints':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/network_flow_endpoints.c:106:22: warning: variable 'error_string' set but not used [-Wunused-but-set-variable]
+  106 |   rmw_error_string_t error_string;
+      |                      ^~~~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/init_options.c: In function 'rcl_init_options_copy':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/init_options.c:108:24: warning: unused variable 'error_string' [-Wunused-variable]
+  108 |     rmw_error_string_t error_string = rmw_get_error_string();
+      |                        ^~~~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/graph.c: In function '__validate_node_name_and_namespace':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/graph.c:56:18: warning: unused variable 'msg' [-Wunused-variable]
+   56 |     const char * msg = rmw_namespace_validation_result_string(validation_result);
+      |                  ^~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/graph.c:68:18: warning: unused variable 'msg' [-Wunused-variable]
+   68 |     const char * msg = rmw_node_name_validation_result_string(validation_result);
+      |                  ^~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/graph.c: In function '_rcl_wait_for_entities':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/graph.c:524:28: warning: unused variable 'error' [-Wunused-variable]
+  524 |     rcutils_error_string_t error = rcutils_get_error_string();
+      |                            ^~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/graph.c:558:32: warning: unused variable 'error' [-Wunused-variable]
+  558 |         rcutils_error_string_t error = rcutils_get_error_string();
+      |                                ^~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/graph.c: In function '__rcl_get_info_by_topic':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/graph.c:657:22: warning: variable 'error_string' set but not used [-Wunused-but-set-variable]
+  657 |   rmw_error_string_t error_string;
+      |                      ^~~~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/rmw_implementation_identifier_check.c: In function 'rcl_rmw_implementation_identifier_check':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/rmw_implementation_identifier_check.c:136:34: warning: unused variable 'rmw_error_msg' [-Wunused-variable]
+  136 |     const rcutils_error_string_t rmw_error_msg = rcl_get_error_string();
+      |                                  ^~~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/validate_topic_name.c:22:
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/validate_topic_name.c: In function 'rcl_validate_topic_name_with_size':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/validate_topic_name.c:58:25: warning: array subscript has type 'char' [-Wchar-subscripts]
+   58 |   if (isdigit(topic_name[0]) != 0) {
+      |               ~~~~~~~~~~^~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/validate_topic_name.c:84:27: warning: array subscript has type 'char' [-Wchar-subscripts]
+   84 |         isdigit(topic_name[i]) != 0 &&
+      |                 ~~~~~~~~~~^~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/validate_topic_name.c:179:29: warning: array subscript has type 'char' [-Wchar-subscripts]
+  179 |       if (isdigit(topic_name[i + 1]) != 0) {
+      |                   ~~~~~~~~~~^~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/node_resolve_name.c: In function 'rcl_resolve_name':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/node_resolve_name.c:49:28: warning: unused variable 'error' [-Wunused-variable]
+   49 |     rcutils_error_string_t error = rcutils_get_error_string();
+      |                            ^~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/node_resolve_name.c:97:28: warning: unused variable 'error' [-Wunused-variable]
+   97 |     rcutils_error_string_t error = rmw_get_error_string();
+      |                            ^~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/node_resolve_name.c:114:28: warning: unused variable 'error' [-Wunused-variable]
+  114 |     rcutils_error_string_t error = rcutils_get_error_string();
+      |                            ^~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/node_resolve_name.c:33:27: warning: unused parameter 'local_args' [-Wunused-parameter]
+   33 |   const rcl_arguments_t * local_args,
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/node_resolve_name.c:34:27: warning: unused parameter 'global_args' [-Wunused-parameter]
+   34 |   const rcl_arguments_t * global_args,
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/node_resolve_name.c:40:8: warning: unused parameter 'only_expand' [-Wunused-parameter]
+   40 |   bool only_expand,
+      |        ^
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/node.c: In function 'rcl_node_init':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/node.c:166:18: warning: unused variable 'msg' [-Wunused-variable]
+  166 |     const char * msg = rmw_node_name_validation_result_string(validation_result);
+      |                  ^~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl/src/rcl/node.c:198:18: warning: unused variable 'msg' [-Wunused-variable]
+  198 |     const char * msg = rmw_namespace_validation_result_string(validation_result);
+      |                  ^~~
+---
+--- stderr: rcl_lifecycle
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl_lifecycle/src/transition_map.c:20:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl_lifecycle/src/rcl_lifecycle.c: In function 'rcl_lifecycle_state_machine_fini':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl_lifecycle/src/rcl_lifecycle.c:265:24: warning: unused variable 'error_string' [-Wunused-variable]
+  265 |     rcl_error_string_t error_string = rcl_get_error_string();
+      |                        ^~~~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl_lifecycle/src/rcl_lifecycle.c:275:24: warning: unused variable 'error_string' [-Wunused-variable]
+  275 |     rcl_error_string_t error_string = rcl_get_error_string();
+      |                        ^~~~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl_lifecycle/src/rcl_lifecycle.c: In function '_trigger_transition':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl_lifecycle/src/rcl_lifecycle.c:366:26: warning: unused variable 'error_string' [-Wunused-variable]
+  366 |       rcl_error_string_t error_string = rcl_get_error_string();
+      |                          ^~~~~~~~~~~~
+---
+--- stderr: rcl_action
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rcl/rcl_action/src/rcl_action/graph.c:20:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/assert.h:15:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   15 | #include_next <assert.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: shape_msgs
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/shape_msgs/rosidl_typesupport_microxrcedds_c/shape_msgs/msg/detail/microxrcedds/mesh__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/shape_msgs/rosidl_typesupport_microxrcedds_c/shape_msgs/msg/detail/microxrcedds/plane__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/shape_msgs/rosidl_typesupport_microxrcedds_c/shape_msgs/msg/detail/microxrcedds/mesh_triangle__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/shape_msgs/rosidl_typesupport_microxrcedds_c/shape_msgs/msg/detail/microxrcedds/solid_primitive__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: diagnostic_msgs
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/diagnostic_msgs/rosidl_typesupport_microxrcedds_c/diagnostic_msgs/srv/detail/microxrcedds/self_test__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/diagnostic_msgs/rosidl_typesupport_microxrcedds_c/diagnostic_msgs/msg/detail/microxrcedds/diagnostic_status__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/diagnostic_msgs/rosidl_typesupport_microxrcedds_c/diagnostic_msgs/msg/detail/microxrcedds/key_value__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/diagnostic_msgs/rosidl_typesupport_microxrcedds_c/diagnostic_msgs/msg/detail/microxrcedds/diagnostic_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/diagnostic_msgs/rosidl_typesupport_microxrcedds_c/diagnostic_msgs/srv/detail/microxrcedds/add_diagnostics__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: trajectory_msgs
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/trajectory_msgs/rosidl_typesupport_microxrcedds_c/trajectory_msgs/msg/detail/microxrcedds/joint_trajectory_point__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/trajectory_msgs/rosidl_typesupport_microxrcedds_c/trajectory_msgs/msg/detail/microxrcedds/multi_dof_joint_trajectory__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/trajectory_msgs/rosidl_typesupport_microxrcedds_c/trajectory_msgs/msg/detail/microxrcedds/joint_trajectory__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/trajectory_msgs/rosidl_typesupport_microxrcedds_c/trajectory_msgs/msg/detail/microxrcedds/multi_dof_joint_trajectory_point__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: nav_msgs
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/nav_msgs/rosidl_typesupport_microxrcedds_c/nav_msgs/msg/detail/microxrcedds/map_meta_data__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/nav_msgs/rosidl_typesupport_microxrcedds_c/nav_msgs/msg/detail/microxrcedds/odometry__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/nav_msgs/rosidl_typesupport_microxrcedds_c/nav_msgs/msg/detail/microxrcedds/goals__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/nav_msgs/rosidl_typesupport_microxrcedds_c/nav_msgs/msg/detail/microxrcedds/grid_cells__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/nav_msgs/rosidl_typesupport_microxrcedds_c/nav_msgs/msg/detail/microxrcedds/occupancy_grid__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/nav_msgs/rosidl_typesupport_microxrcedds_c/nav_msgs/msg/detail/microxrcedds/path__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/nav_msgs/rosidl_typesupport_microxrcedds_c/nav_msgs/srv/detail/microxrcedds/get_map__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/nav_msgs/rosidl_typesupport_microxrcedds_c/nav_msgs/srv/detail/microxrcedds/get_plan__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/nav_msgs/rosidl_typesupport_microxrcedds_c/nav_msgs/srv/detail/microxrcedds/set_map__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/nav_msgs/rosidl_typesupport_microxrcedds_c/nav_msgs/srv/detail/microxrcedds/load_map__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: rclc
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rclc/rclc/src/rclc/action_client.c:16:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/time.h:11:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   11 | #include_next <time.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rclc/rclc/include/rclc/executor.h:24,
+                 from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rclc/rclc/src/rclc/executor.c:17:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rclc/rclc/src/rclc/executor_handle.c: In function 'rclc_executor_handle_print':
+/home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rclc/rclc/src/rclc/executor_handle.c:84:10: warning: variable 'typeName' set but not used [-Wunused-but-set-variable]
+   84 |   char * typeName;
+      |          ^~~~~~~~
+---
+--- stderr: rclc_parameter
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/src/rclc/rclc_parameter/src/rclc_parameter/parameter_server.c:20:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/time.h:11:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   11 | #include_next <time.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: sensor_msgs
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/battery_state__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/image__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/compressed_image__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/camera_info__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/fluid_pressure__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/channel_float32__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/imu__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/joy__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/joint_state__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/illuminance__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/joy_feedback__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/laser_echo__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/joy_feedback_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/magnetic_field__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/laser_scan__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/multi_dof_joint_state__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/nav_sat_status__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/point_cloud__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/multi_echo_laser_scan__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/nav_sat_fix__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/point_cloud2__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/range__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/region_of_interest__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/point_field__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/relative_humidity__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/srv/detail/microxrcedds/set_camera_info__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/time_reference__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/sensor_msgs/rosidl_typesupport_microxrcedds_c/sensor_msgs/msg/detail/microxrcedds/temperature__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: stereo_msgs
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/stereo_msgs/rosidl_typesupport_microxrcedds_c/stereo_msgs/msg/detail/microxrcedds/disparity_image__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+---
+--- stderr: visualization_msgs
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/visualization_msgs/rosidl_typesupport_microxrcedds_c/visualization_msgs/msg/detail/microxrcedds/interactive_marker_update__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/visualization_msgs/rosidl_typesupport_microxrcedds_c/visualization_msgs/msg/detail/microxrcedds/image_marker__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/visualization_msgs/rosidl_typesupport_microxrcedds_c/visualization_msgs/msg/detail/microxrcedds/interactive_marker_pose__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/visualization_msgs/rosidl_typesupport_microxrcedds_c/visualization_msgs/msg/detail/microxrcedds/interactive_marker__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/visualization_msgs/rosidl_typesupport_microxrcedds_c/visualization_msgs/msg/detail/microxrcedds/interactive_marker_control__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/visualization_msgs/rosidl_typesupport_microxrcedds_c/visualization_msgs/msg/detail/microxrcedds/interactive_marker_init__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/visualization_msgs/rosidl_typesupport_microxrcedds_c/visualization_msgs/msg/detail/microxrcedds/menu_entry__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/visualization_msgs/rosidl_typesupport_microxrcedds_c/visualization_msgs/msg/detail/microxrcedds/mesh_file__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/visualization_msgs/rosidl_typesupport_microxrcedds_c/visualization_msgs/msg/detail/microxrcedds/marker_array__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/visualization_msgs/rosidl_typesupport_microxrcedds_c/visualization_msgs/msg/detail/microxrcedds/marker__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/visualization_msgs/rosidl_typesupport_microxrcedds_c/visualization_msgs/msg/detail/microxrcedds/interactive_marker_feedback__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/visualization_msgs/rosidl_typesupport_microxrcedds_c/visualization_msgs/msg/detail/microxrcedds/uv_coordinate__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+In file included from /home/robotics_lab/Developer/Nyxcore/wraith/components/micro_ros_espidf_component/micro_ros_src/build/visualization_msgs/rosidl_typesupport_microxrcedds_c/visualization_msgs/srv/detail/microxrcedds/get_interactive_markers__type_support_c.c:8:
+/home/robotics_lab/esp-idf/components/esp_libc/platform_include/stdio.h:17:2: warning: '#include_next' is a GCC extension [-Wpedantic]
+   17 | #include_next <stdio.h>
+      |  ^~~~~~~~~~~~
+---
+CMake Warning at /home/robotics_lab/esp-idf/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  '/home/robotics_lab/esp-idf/components/esp_wifi/wifi_apps/roaming_app/include'
+  belongs to component esp_wifi but is being used by component
+  wpa_supplicant.  It is recommended to define the component dependency for
+  wpa_supplicant on the component esp_wifi, i.e.  'idf_component_register(...
+  PRIV_REQUIRES esp_wifi)' in the CMakeLists.txt of wpa_supplicant, and
+  specify the included directory as idf_component_register(...
+  PRIV_INCLUDE_DIRS <dir relative to component>) in the CMakeLists.txt of
+  component esp_wifi.
+Call Stack (most recent call first):
+  /home/robotics_lab/esp-idf/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  /home/robotics_lab/esp-idf/CMakeLists.txt:353 (__component_validation_run_checks)
+
+
+CMake Warning at /home/robotics_lab/esp-idf/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  '/home/robotics_lab/esp-idf/components/esp_wifi/wifi_apps/roaming_app/src'
+  belongs to component esp_wifi but is being used by component
+  wpa_supplicant.  It is recommended to define the component dependency for
+  wpa_supplicant on the component esp_wifi, i.e.  'idf_component_register(...
+  PRIV_REQUIRES esp_wifi)' in the CMakeLists.txt of wpa_supplicant, and
+  specify the included directory as idf_component_register(...
+  PRIV_INCLUDE_DIRS <dir relative to component>) in the CMakeLists.txt of
+  component esp_wifi.
+Call Stack (most recent call first):
+  /home/robotics_lab/esp-idf/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  /home/robotics_lab/esp-idf/CMakeLists.txt:353 (__component_validation_run_checks)
+
+
+CMake Warning at /home/robotics_lab/esp-idf/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  '/home/robotics_lab/esp-idf/components/wpa_supplicant/src' belongs to
+  component wpa_supplicant but is being used by component esp_wifi.  It is
+  recommended to define the component dependency for esp_wifi on the
+  component wpa_supplicant, i.e.  'idf_component_register(...  PRIV_REQUIRES
+  wpa_supplicant)' in the CMakeLists.txt of esp_wifi, and specify the
+  included directory as idf_component_register(...  PRIV_INCLUDE_DIRS <dir
+  relative to component>) in the CMakeLists.txt of component wpa_supplicant.
+Call Stack (most recent call first):
+  /home/robotics_lab/esp-idf/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  /home/robotics_lab/esp-idf/CMakeLists.txt:353 (__component_validation_run_checks)
+
+
+CMake Warning at /home/robotics_lab/esp-idf/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  '/home/robotics_lab/esp-idf/components/wpa_supplicant/esp_supplicant/src'
+  belongs to component wpa_supplicant but is being used by component
+  esp_wifi.  It is recommended to define the component dependency for
+  esp_wifi on the component wpa_supplicant, i.e.  'idf_component_register(...
+  PRIV_REQUIRES wpa_supplicant)' in the CMakeLists.txt of esp_wifi, and
+  specify the included directory as idf_component_register(...
+  PRIV_INCLUDE_DIRS <dir relative to component>) in the CMakeLists.txt of
+  component wpa_supplicant.
+Call Stack (most recent call first):
+  /home/robotics_lab/esp-idf/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  /home/robotics_lab/esp-idf/CMakeLists.txt:353 (__component_validation_run_checks)
+
+

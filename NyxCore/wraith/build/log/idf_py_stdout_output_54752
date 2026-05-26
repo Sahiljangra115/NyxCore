@@ -1,0 +1,222 @@
+Command: /home/robotics_lab/.espressif/python_env/idf6.1_py3.10_env/bin/python /home/robotics_lab/esp-idf/tools/idf_monitor.py -p /dev/ttyUSB0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/robotics_lab/Developer/Nyxcore/wraith/build/wraith.elf /home/robotics_lab/Developer/Nyxcore/wraith/build/bootloader/bootloader.elf -m '/home/robotics_lab/.espressif/python_env/idf6.1_py3.10_env/bin/python' '/home/robotics_lab/esp-idf/tools/idf.py'
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3920
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-2938-g12f36a021f 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time May 25 2026 15:31:21[0m
+[0;32mI (28) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1c7f4h (116724) map[0m
+[0;32mI (129) esp_image: segment 1: paddr=0002c81c vaddr=3ffb0000 size=037fch ( 14332) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=a0328h (656168) map[0m
+[0;32mI (369) esp_image: segment 3: paddr=000d0350 vaddr=3ffb37fc size=01b10h (  6928) load[0m
+[0;32mI (372) esp_image: segment 4: paddr=000d1e68 vaddr=40080000 size=15704h ( 87812) load[0m
+[0;32mI (409) esp_image: segment 5: paddr=000e7574 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (420) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (420) boot: Disabling RNG early entropy source...[0m
+[0;32mI (431) cpu_start: Multicore app[0m
+[0;32mI (439) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (439) cpu_start: Pro cpu start user code[0m
+[0;32mI (439) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (441) app_init: Application information:[0m
+[0;32mI (445) app_init: Project name:     wraith[0m
+[0;32mI (449) app_init: App version:      1[0m
+[0;32mI (452) app_init: Compile time:     May 25 2026 15:31:25[0m
+[0;32mI (457) app_init: ELF file SHA256:  f9cc4ad16...[0m
+[0;32mI (462) app_init: ESP-IDF:          v6.1-dev-2938-g12f36a021f[0m
+[0;32mI (467) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (471) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (475) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (479) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (485) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (490) heap_init: At 3FFBF118 len 00020EE8 (131 KiB): DRAM[0m
+[0;32mI (495) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (501) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (506) heap_init: At 40095704 len 0000A8FC (42 KiB): IRAM[0m
+[0;33mW (513) spi_flash: Detected boya flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_BOYA_CHIP` in menuconfig[0m
+[0;32mI (525) spi_flash: detected chip: generic[0m
+[0;32mI (528) spi_flash: flash io: dio[0m
+[0;33mW (531) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (545) main_task: Started on CPU0[0m
+[0;32mI (555) main_task: Calling app_main()[0m
+[0;32mI (595) wifi_station_netif: ESP_WIFI_MODE_STA[0m
+[0;32mI (605) wifi:wifi driver task: 3ffc76dc, prio:23, stack:6656, core=0[0m
+[0;32mI (625) wifi:wifi firmware version: 44738b4[0m
+[0;32mI (625) wifi:wifi certification version: v7.0[0m
+[0;32mI (625) wifi:config NVS flash: enabled[0m
+[0;32mI (625) wifi:config nano formatting: disabled[0m
+[0;32mI (625) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (635) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (635) wifi:Init management short buffer num: 32[0m
+[0;32mI (645) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (645) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (655) wifi:Init static rx buffer num: 10[0m
+[0;32mI (655) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (655) wifi_init: rx ba win: 6[0m
+[0;32mI (665) wifi_init: accept mbox: 6[0m
+[0;32mI (665) wifi_init: tcpip mbox: 32[0m
+[0;32mI (665) wifi_init: udp mbox: 6[0m
+[0;32mI (675) wifi_init: tcp mbox: 6[0m
+[0;32mI (675) wifi_init: tcp tx win: 5760[0m
+[0;32mI (675) wifi_init: tcp rx win: 5760[0m
+[0;32mI (675) wifi_init: tcp mss: 1440[0m
+[0;32mI (685) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (685) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (695) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (695) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06[0m
+[0;32mI (775) wifi:mode : sta (e4:65:b8:e6:f7:18)[0m
+[0;32mI (785) wifi:enable tsf[0m
+[0;32mI (785) wifi_station_netif: wifi_init_sta finished.[0m
+[0;32mI (805) wifi:new:<5,0>, old:<1,0>, ap:<255,255>, sta:<5,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (805) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (815) wifi:state: auth -> init (0x1c0)[0m
+[0;32mI (825) wifi:new:<5,0>, old:<5,0>, ap:<255,255>, sta:<5,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (825) wifi_station_netif: retry to connect to the AP[0m
+[0;32mI (825) wifi_station_netif: connect to the AP fail[0m
+[0;32mI (3245) wifi_station_netif: retry to connect to the AP[0m
+[0;32mI (3245) wifi_station_netif: connect to the AP fail[0m
+[0;32mI (3255) wifi:new:<5,0>, old:<5,0>, ap:<255,255>, sta:<5,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (3255) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (3275) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (3305) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (3345) wifi:connected with Sahil's galaxy, aid = 17, channel 5, BW20, bssid = 82:5e:9e:82:42:ea[0m
+[0;32mI (3345) wifi:security: WPA2-PSK, phy: bgn, rssi: -49[0m
+[0;32mI (3355) wifi:pm start, type: 1[0m
+
+[0;32mI (3355) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (3415) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us[0m
+[0;32mI (3415) wifi:AP's beacon interval = 102400 us, DTIM period = 2[0m
+[0;32mI (4395) esp_netif_handlers: sta ip: 192.168.148.246, mask: 255.255.255.0, gw: 192.168.148.166[0m
+[0;32mI (4395) wifi_station_netif: got ip:192.168.148.246[0m
+[0;32mI (4395) wifi_station_netif: connected to ap SSID:Sahil's galaxy password:Sahil#115[0m
+[0;32mI (4405) main_task: Returned from app_main()[0m
+[0;32mI (4425) wifi:<ba-add>idx:0 (ifx:0, 82:5e:9e:82:42:ea), tid:0, ssn:3, winSize:64[0m
+[0;32mI (4595) multi_mon: Registered monitored topic [0]: /cmd_vel[0m
+[0;32mI (4605) multi_mon: Registered monitored topic [1]: /scan[0m
+[0;32mI (4605) multi_mon: Registered monitored topic [2]: /odom[0m
+[0;32mI (5175) wraith: Wraith multi-topic lifecycle node started. Monitoring 3 topics. State: UNCONFIGURED[0m
+[0;32mI (24445) wraith: >>> CONFIGURE: Initializing memory and loading configurations[0m
+[0;32mI (27115) wraith: >>> ACTIVATE: Enabling publishers, timers, and data subscription[0m
+[0;32mI (27215) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (27215) multi_mon:   Topic [/scan] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (27215) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (28195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (28195) multi_mon:   Topic [/scan] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (28195) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (29195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (29195) multi_mon:   Topic [/scan] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (29195) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (30195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (30195) multi_mon:   Topic [/scan] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (30195) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (31195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (31195) multi_mon:   Topic [/scan] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (31195) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (32195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (32195) multi_mon:   Topic [/scan] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (32195) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (33195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (33195) multi_mon:   Topic [/scan] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (33195) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (34195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (34195) multi_mon:   Topic [/scan] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (34195) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (35195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (35195) multi_mon:   Topic [/scan] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (35195) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (36185) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (36185) multi_mon:   Topic [/scan] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (36185) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (36185) wraith: HEAP | free=170700 min_free=162532[0m
+[0;32mI (37195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (37195) multi_mon:   Topic [/scan] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (37195) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (38195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (38195) multi_mon:   Topic [/scan] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (38195) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (39195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (39195) multi_mon:   Topic [/scan] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (39195) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (40195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (40195) multi_mon:   Topic [/scan] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (40195) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (41185) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (41185) multi_mon:   Topic [/scan] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (41185) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (42195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (42195) multi_mon:   Topic [/scan] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (42195) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (43195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (43195) multi_mon:   Topic [/scan] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (43195) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (44185) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (44185) multi_mon:   Topic [/scan] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (44185) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (45195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (45195) multi_mon:   Topic [/scan] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (45195) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;33mW (46195) multi_mon: SILENCE DETECTED on topic /cmd_vel (3343 ms elapsed)[0m
+[0;32mI (46195) multi_mon:   Topic [/cmd_vel] - Score: 999.0000 | Level: 2 (SILENT!)[0m
+[0;33mW (46195) multi_mon: SILENCE DETECTED on topic /scan (3327 ms elapsed)[0m
+[0;32mI (46205) multi_mon:   Topic [/scan] - Score: 999.0000 | Level: 2 (SILENT!)[0m
+[0;33mW (46205) multi_mon: SILENCE DETECTED on topic /odom (3307 ms elapsed)[0m
+[0;32mI (46215) multi_mon:   Topic [/odom] - Score: 999.0000 | Level: 2 (SILENT!)[0m
+[0;32mI (46225) wraith: HEAP | free=170484 min_free=162532[0m
+[0;33mW (47195) multi_mon: SILENCE DETECTED on topic /cmd_vel (4343 ms elapsed)[0m
+[0;32mI (47195) multi_mon:   Topic [/cmd_vel] - Score: 999.0000 | Level: 2 (SILENT!)[0m
+[0;33mW (47195) multi_mon: SILENCE DETECTED on topic /scan (4327 ms elapsed)[0m
+[0;32mI (47205) multi_mon:   Topic [/scan] - Score: 999.0000 | Level: 2 (SILENT!)[0m
+[0;33mW (47205) multi_mon: SILENCE DETECTED on topic /odom (4307 ms elapsed)[0m
+[0;32mI (47215) multi_mon:   Topic [/odom] - Score: 999.0000 | Level: 2 (SILENT!)[0m
+[0;32mI (48195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;33mW (48195) multi_mon: SILENCE DETECTED on topic /scan (5327 ms elapsed)[0m
+[0;32mI (48195) multi_mon:   Topic [/scan] - Score: 999.0000 | Level: 2 (SILENT!)[0m
+[0;32mI (48205) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (49195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;33mW (49195) multi_mon: SILENCE DETECTED on topic /scan (6327 ms elapsed)[0m
+[0;32mI (49195) multi_mon:   Topic [/scan] - Score: 999.0000 | Level: 2 (SILENT!)[0m
+[0;32mI (49205) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (50195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;33mW (50195) multi_mon: SILENCE DETECTED on topic /scan (7327 ms elapsed)[0m
+[0;32mI (50195) multi_mon:   Topic [/scan] - Score: 999.0000 | Level: 2 (SILENT!)[0m
+[0;32mI (50205) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (51195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;33mW (51195) multi_mon: SILENCE DETECTED on topic /scan (8327 ms elapsed)[0m
+[0;32mI (51195) multi_mon:   Topic [/scan] - Score: 999.0000 | Level: 2 (SILENT!)[0m
+[0;32mI (51205) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (52195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;33mW (52195) multi_mon: SILENCE DETECTED on topic /scan (9327 ms elapsed)[0m
+[0;32mI (52195) multi_mon:   Topic [/scan] - Score: 999.0000 | Level: 2 (SILENT!)[0m
+[0;32mI (52205) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (53195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;33mW (53195) multi_mon: SILENCE DETECTED on topic /scan (10327 ms elapsed)[0m
+[0;32mI (53195) multi_mon:   Topic [/scan] - Score: 999.0000 | Level: 2 (SILENT!)[0m
+[0;32mI (53205) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (54195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;33mW (54195) multi_mon: SILENCE DETECTED on topic /scan (11327 ms elapsed)[0m
+[0;32mI (54195) multi_mon:   Topic [/scan] - Score: 999.0000 | Level: 2 (SILENT!)[0m
+[0;32mI (54205) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (55195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;33mW (55195) multi_mon: SILENCE DETECTED on topic /scan (12327 ms elapsed)[0m
+[0;32mI (55195) multi_mon:   Topic [/scan] - Score: 999.0000 | Level: 2 (SILENT!)[0m
+[0;32mI (55205) multi_mon:   Topic [/odom] - Score: 0.0000 | Level: 0 [0m
+[0;32mI (56195) multi_mon:   Topic [/cmd_vel] - Score: 0.0000 | Level: 0 [0m
+[0;33mW (56195) multi_mon: SILENCE DETECTED on topic /scan (13327 ms elapsed)[0m
+[0;32mI (56195) multi_mon:   Topic [/scan] - Score: 999.0

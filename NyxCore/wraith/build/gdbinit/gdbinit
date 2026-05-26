@@ -1,0 +1,2 @@
+source /home/robotics_lab/Developer/Nyxcore/wraith/build/gdbinit/symbols
+source /home/robotics_lab/Developer/Nyxcore/wraith/build/gdbinit/connect

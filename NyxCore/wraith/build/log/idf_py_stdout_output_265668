@@ -1,0 +1,215 @@
+Command: /home/robotics_lab/.espressif/python_env/idf6.1_py3.10_env/bin/python /home/robotics_lab/esp-idf/tools/idf_monitor.py -p /dev/ttyUSB0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/robotics_lab/Developer/Nyxcore/wraith/build/wraith.elf /home/robotics_lab/Developer/Nyxcore/wraith/build/bootloader/bootloader.elf -m '/home/robotics_lab/.espressif/python_env/idf6.1_py3.10_env/bin/python' '/home/robotics_lab/esp-idf/tools/idf.py'
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3920
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-2938-g12f36a021f 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time May 25 2026 15:31:21[0m
+[0;32mI (28) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1c584h (116100) map[0m
+[0;32mI (129) esp_image: segment 1: paddr=0002c5ac vaddr=3ffb0000 size=03a6ch ( 14956) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=9f5f8h (652792) map[0m
+[0;32mI (368) esp_image: segment 3: paddr=000cf620 vaddr=3ffb3a6c size=018a0h (  6304) load[0m
+[0;32mI (371) esp_image: segment 4: paddr=000d0ec8 vaddr=40080000 size=15704h ( 87812) load[0m
+[0;32mI (408) esp_image: segment 5: paddr=000e65d4 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (419) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (419) boot: Disabling RNG early entropy source...[0m
+[0;32mI (430) cpu_start: Multicore app[0m
+[0;32mI (438) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (438) cpu_start: Pro cpu start user code[0m
+[0;32mI (438) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (440) app_init: Application information:[0m
+[0;32mI (444) app_init: Project name:     wraith[0m
+[0;32mI (448) app_init: App version:      1[0m
+[0;32mI (451) app_init: Compile time:     May 25 2026 15:31:25[0m
+[0;32mI (456) app_init: ELF file SHA256:  e6773b6da...[0m
+[0;32mI (460) app_init: ESP-IDF:          v6.1-dev-2938-g12f36a021f[0m
+[0;32mI (466) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (470) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (474) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (478) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (484) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (489) heap_init: At 3FFBEDD0 len 00021230 (132 KiB): DRAM[0m
+[0;32mI (494) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (500) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (505) heap_init: At 40095704 len 0000A8FC (42 KiB): IRAM[0m
+[0;33mW (512) spi_flash: Detected boya flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_BOYA_CHIP` in menuconfig[0m
+[0;32mI (523) spi_flash: detected chip: generic[0m
+[0;32mI (527) spi_flash: flash io: dio[0m
+[0;33mW (530) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (544) main_task: Started on CPU0[0m
+[0;32mI (554) main_task: Calling app_main()[0m
+[0;32mI (584) wifi_station_netif: ESP_WIFI_MODE_STA[0m
+[0;32mI (604) wifi:wifi driver task: 3ffc7394, prio:23, stack:6656, core=0[0m
+[0;32mI (624) wifi:wifi firmware version: 44738b4[0m
+[0;32mI (624) wifi:wifi certification version: v7.0[0m
+[0;32mI (624) wifi:config NVS flash: enabled[0m
+[0;32mI (624) wifi:config nano formatting: disabled[0m
+[0;32mI (624) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (634) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (634) wifi:Init management short buffer num: 32[0m
+[0;32mI (644) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (644) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (644) wifi:Init static rx buffer num: 10[0m
+[0;32mI (654) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (654) wifi_init: rx ba win: 6[0m
+[0;32mI (654) wifi_init: accept mbox: 6[0m
+[0;32mI (664) wifi_init: tcpip mbox: 32[0m
+[0;32mI (664) wifi_init: udp mbox: 6[0m
+[0;32mI (664) wifi_init: tcp mbox: 6[0m
+[0;32mI (674) wifi_init: tcp tx win: 5760[0m
+[0;32mI (674) wifi_init: tcp rx win: 5760[0m
+[0;32mI (674) wifi_init: tcp mss: 1440[0m
+[0;32mI (674) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (684) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (684) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (694) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06[0m
+[0;32mI (774) wifi:mode : sta (e4:65:b8:e6:f7:18)[0m
+[0;32mI (774) wifi:enable tsf[0m
+[0;32mI (784) wifi_station_netif: wifi_init_sta finished.[0m
+[0;32mI (794) wifi:new:<1,0>, old:<1,0>, ap:<255,255>, sta:<1,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (794) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (804) wifi:state: auth -> init (0x1c0)[0m
+[0;32mI (814) wifi:new:<1,0>, old:<1,0>, ap:<255,255>, sta:<1,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (814) wifi_station_netif: retry to connect to the AP[0m
+[0;32mI (814) wifi_station_netif: connect to the AP fail[0m
+[0;32mI (3234) wifi_station_netif: retry to connect to the AP[0m
+[0;32mI (3234) wifi_station_netif: connect to the AP fail[0m
+[0;32mI (3254) wifi:new:<1,0>, old:<1,0>, ap:<255,255>, sta:<1,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (3264) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (3274) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (3294) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (3424) wifi:<ba-add>idx:0 (ifx:0, 82:5e:9e:82:42:ea), tid:0, ssn:0, winSize:64[0m
+[0;32mI (13294) wifi:state: run -> init (0xcc00)[0m
+[0;32mI (13304) wifi:<ba-del>idx:0, tid:0[0m
+[0;32mI (13304) wifi:new:<1,0>, old:<1,0>, ap:<255,255>, sta:<1,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (13304) wifi_station_netif: retry to connect to the AP[0m
+[0;32mI (13304) wifi_station_netif: connect to the AP fail[0m
+[0;32mI (15724) wifi_station_netif: retry to connect to the AP[0m
+[0;32mI (15724) wifi_station_netif: connect to the AP fail[0m
+[0;32mI (15734) wifi:new:<1,0>, old:<1,0>, ap:<255,255>, sta:<1,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (15734) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (15744) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (15754) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (15784) wifi:connected with Sahil's galaxy, aid = 21, channel 1, BW20, bssid = 82:5e:9e:82:42:ea[0m
+[0;32mI (15784) wifi:security: WPA2-PSK, phy: bgn, rssi: -39[0m
+[0;32mI (15794) wifi:pm start, type: 1[0m
+
+[0;32mI (15794) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (15854) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us[0m
+[0;32mI (15854) wifi:AP's beacon interval = 102400 us, DTIM period = 2[0m
+[0;32mI (16824) esp_netif_handlers: sta ip: 192.168.148.246, mask: 255.255.255.0, gw: 192.168.148.166[0m
+[0;32mI (16824) wifi_station_netif: got ip:192.168.148.246[0m
+[0;32mI (16824) wifi_station_netif: connected to ap SSID:Sahil's galaxy password:Sahil#115[0m
+[0;32mI (16834) main_task: Returned from app_main()[0m
+[0;32mI (16884) wifi:<ba-add>idx:0 (ifx:0, 82:5e:9e:82:42:ea), tid:0, ssn:2, winSize:64[0m
+[0;32mI (17124) wraith: Wraith lifecycle node successfully started. State: UNCONFIGURED[0m
+[0;32mI (193844) wraith: >>> CONFIGURE: Initializing memory and loading configurations[0m
+[0;32mI (198144) wraith: >>> ACTIVATE: Enabling publishers, timers, and data subscription[0m
+[0;32mI (198284) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (199154) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (200184) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (201204) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (202364) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (203204) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (204274) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (205304) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (206334) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (207144) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (208164) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (209194) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (210214) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (211284) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (212274) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (213184) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (214324) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (215134) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (216154) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (217184) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (218204) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (219224) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (220254) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (221274) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (222304) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (223324) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (224144) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (225164) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (226194) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (227214) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (228244) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (229264) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (230284) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (231314) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (232134) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (233154) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (234184) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (235204) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (236224) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (237254) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (238274) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (239304) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (240334) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (241144) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (242164) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (243194) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (244214) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (245244) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (246264) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (247284) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (248314) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (249134) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (250154) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (251174) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (252204) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (253234) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (254254) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (255274) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (256294) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (257324) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (258144) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (259164) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (260194) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (261214) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (262254) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (263264) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (264284) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (265314) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (266124) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (267154) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (268174) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (269204) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (270224) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (271264) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (272274) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (273294) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (274324) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (275144) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (276164) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (277184) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (278214) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (279234) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (280264) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (281284) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (282304) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (283124) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (284154) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (285184) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (286204) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00[0m
+[0;32mI (287224) wraith: Rate

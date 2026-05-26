@@ -1,0 +1,530 @@
+Command: /home/robotics_lab/.espressif/python_env/idf6.1_py3.10_env/bin/python /home/robotics_lab/esp-idf/tools/idf_monitor.py -p /dev/ttyUSB0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/robotics_lab/Developer/Nyxcore/wraith/build/wraith.elf /home/robotics_lab/Developer/Nyxcore/wraith/build/bootloader/bootloader.elf -m '/home/robotics_lab/.espressif/python_env/idf6.1_py3.10_env/bin/python' '/home/robotics_lab/esp-idf/tools/idf.py'
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3920
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-2938-g12f36a021f 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time May 25 2026 15:31:21[0m
+[0;32mI (28) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1c604h (116228) map[0m
+[0;32mI (129) esp_image: segment 1: paddr=0002c62c vaddr=3ffb0000 size=039ech ( 14828) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=9f794h (653204) map[0m
+[0;32mI (368) esp_image: segment 3: paddr=000cf7bc vaddr=3ffb39ec size=01920h (  6432) load[0m
+[0;32mI (371) esp_image: segment 4: paddr=000d10e4 vaddr=40080000 size=15704h ( 87812) load[0m
+[0;32mI (408) esp_image: segment 5: paddr=000e67f0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (419) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (419) boot: Disabling RNG early entropy source...[0m
+[0;32mI (430) cpu_start: Multicore app[0m
+[0;32mI (438) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (438) cpu_start: Pro cpu start user code[0m
+[0;32mI (438) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (440) app_init: Application information:[0m
+[0;32mI (444) app_init: Project name:     wraith[0m
+[0;32mI (448) app_init: App version:      1[0m
+[0;32mI (451) app_init: Compile time:     May 25 2026 15:31:25[0m
+[0;32mI (456) app_init: ELF file SHA256:  eb6cad2f6...[0m
+[0;32mI (461) app_init: ESP-IDF:          v6.1-dev-2938-g12f36a021f[0m
+[0;32mI (466) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (470) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (474) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (478) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (484) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (489) heap_init: At 3FFBEDD0 len 00021230 (132 KiB): DRAM[0m
+[0;32mI (494) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (500) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (505) heap_init: At 40095704 len 0000A8FC (42 KiB): IRAM[0m
+[0;33mW (512) spi_flash: Detected boya flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_BOYA_CHIP` in menuconfig[0m
+[0;32mI (524) spi_flash: detected chip: generic[0m
+[0;32mI (527) spi_flash: flash io: dio[0m
+[0;33mW (530) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (544) main_task: Started on CPU0[0m
+[0;32mI (554) main_task: Calling app_main()[0m
+[0;32mI (584) wifi_station_netif: ESP_WIFI_MODE_STA[0m
+[0;32mI (604) wifi:wifi driver task: 3ffc7310, prio:23, stack:6656, core=0[0m
+[0;32mI (624) wifi:wifi firmware version: 44738b4[0m
+[0;32mI (624) wifi:wifi certification version: v7.0[0m
+[0;32mI (624) wifi:config NVS flash: enabled[0m
+[0;32mI (624) wifi:config nano formatting: disabled[0m
+[0;32mI (624) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (634) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (634) wifi:Init management short buffer num: 32[0m
+[0;32mI (634) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (644) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (644) wifi:Init static rx buffer num: 10[0m
+[0;32mI (654) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (654) wifi_init: rx ba win: 6[0m
+[0;32mI (654) wifi_init: accept mbox: 6[0m
+[0;32mI (664) wifi_init: tcpip mbox: 32[0m
+[0;32mI (664) wifi_init: udp mbox: 6[0m
+[0;32mI (664) wifi_init: tcp mbox: 6[0m
+[0;32mI (664) wifi_init: tcp tx win: 5760[0m
+[0;32mI (674) wifi_init: tcp rx win: 5760[0m
+[0;32mI (674) wifi_init: tcp mss: 1440[0m
+[0;32mI (674) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (684) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (684) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (694) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06[0m
+[0;32mI (774) wifi:mode : sta (e4:65:b8:e6:f7:18)[0m
+[0;32mI (774) wifi:enable tsf[0m
+[0;32mI (784) wifi_station_netif: wifi_init_sta finished.[0m
+[0;32mI (794) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (794) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (804) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (814) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (834) wifi:state: run -> init (0x2a0)[0m
+[0;32mI (844) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (844) wifi_station_netif: retry to connect to the AP[0m
+[0;32mI (844) wifi_station_netif: connect to the AP fail[0m
+[0;32mI (3264) wifi_station_netif: retry to connect to the AP[0m
+[0;32mI (3264) wifi_station_netif: connect to the AP fail[0m
+[0;32mI (5684) wifi_station_netif: retry to connect to the AP[0m
+[0;32mI (5684) wifi_station_netif: connect to the AP fail[0m
+[0;32mI (8104) wifi_station_netif: retry to connect to the AP[0m
+[0;32mI (8104) wifi_station_netif: connect to the AP fail[0m
+[0;32mI (8174) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (8174) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (8194) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (8244) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (8294) wifi:connected with Sahil's galaxy, aid = 10, channel 11, BW20, bssid = 82:5e:9e:82:42:ea[0m
+[0;32mI (8294) wifi:security: WPA2-PSK, phy: bgn, rssi: -46[0m
+[0;32mI (8304) wifi:pm start, type: 1[0m
+
+[0;32mI (8304) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (8374) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us[0m
+[0;32mI (8374) wifi:AP's beacon interval = 102400 us, DTIM period = 2[0m
+[0;32mI (9494) esp_netif_handlers: sta ip: 192.168.148.246, mask: 255.255.255.0, gw: 192.168.148.166[0m
+[0;32mI (9494) wifi_station_netif: got ip:192.168.148.246[0m
+[0;32mI (9494) wifi_station_netif: connected to ap SSID:Sahil's galaxy password:Sahil#115[0m
+[0;32mI (9504) main_task: Returned from app_main()[0m
+[0;32mI (10584) wifi:<ba-add>idx:0 (ifx:0, 82:5e:9e:82:42:ea), tid:0, ssn:4, winSize:64[0m
+[0;32mI (11444) wraith: Wraith lifecycle node successfully started. State: UNCONFIGURED[0m
+[0;32mI (100454) wraith: >>> CONFIGURE: Initializing memory and loading configurations[0m
+[0;32mI (109314) wraith: >>> ACTIVATE: Enabling publishers, timers, and data subscription[0m
+[0;32mI (117654) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00 | Dist: 0.0000 | Level: 0[0m
+[0;32mI (118674) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00 | Dist: 0.0000 | Level: 0[0m
+[0;32mI (119494) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00 | Dist: 0.0000 | Level: 0[0m
+[0;32mI (120514) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00 | Dist: 0.0000 | Level: 0[0m
+[0;32mI (121564) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00 | Dist: 0.0000 | Level: 0[0m
+[0;32mI (122564) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00 | Dist: 0.0000 | Level: 0[0m
+[0;32mI (123594) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00 | Dist: 0.0000 | Level: 0[0m
+[0;32mI (124614) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00 | Dist: 0.0000 | Level: 0[0m
+[0;32mI (125634) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00 | Dist: 0.0000 | Level: 0[0m
+[0;32mI (126664) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00 | Dist: 0.0000 | Level: 0[0m
+[0;32mI (127484) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00 | Dist: 0.0000 | Level: 0[0m
+[0;32mI (128504) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00 | Dist: 0.0000 | Level: 0[0m
+[0;32mI (129524) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00 | Dist: 0.0000 | Level: 0[0m
+[0;32mI (130554) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00 | Dist: 0.0000 | Level: 0[0m
+[0;32mI (131594) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00 | Dist: 0.0000 | Level: 0[0m
+[0;32mI (132604) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00 | Dist: 0.0000 | Level: 0[0m
+[0;32mI (133624) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00 | Dist: 0.0000 | Level: 0[0m
+[0;32mI (134644) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00 | Dist: 0.0000 | Level: 0[0m
+[0;32mI (135674) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00 | Dist: 0.0000 | Level: 0[0m
+[0;32mI (136494) wraith: Rate: 20.00 Hz | Jitter: 1.50 ms | Var: 0.00 | Gap: 0.00 | Dist: 0.0000 | Level: 0[0m
+[0;32mI (142024) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (143044) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (143864) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (144884) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (145914) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (146934) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (147964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (148984) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (150004) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (151034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (152054) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (152874) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (153904) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (154924) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (155944) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (156974) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (157994) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (159024) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (160044) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (160864) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (161884) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (162914) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (163934) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (164954) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (165984) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (167004) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (168034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (169054) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (169874) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (170894) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (171924) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (172944) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (173974) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (174994) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (176034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (177044) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (177864) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (178884) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (179914) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (180934) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (181954) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (182984) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (184004) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (185034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (186054) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (186874) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (187894) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (188924) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (189944) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (190964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (192004) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (193014) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (194044) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (194864) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (195884) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (196904) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (197934) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (198954) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (199984) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (201004) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (202024) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (203064) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (203874) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (204894) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (205924) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (206944) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (207964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (208994) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (210014) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (211044) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (212064) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (212884) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (213904) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (214934) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (215954) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (216984) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (218014) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (219024) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (220054) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (220874) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (221894) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (222914) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (223954) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (224964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (225994) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (227034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (228044) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (229064) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (229884) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (230904) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (231934) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (232954) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (233974) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (235004) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (236034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (237054) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (237874) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (238894) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (239914) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (240944) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (241964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (242994) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (244034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (245044) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (246064) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (246884) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (247904) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (248984) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (249954) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (250974) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (252014) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (253024) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (254054) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (254874) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (255894) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (256914) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (257944) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (258964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (259994) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (261014) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (262054) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (263064) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (263884) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (264904) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (265924) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (266954) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (267974) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (269004) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (270024) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (271044) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (272074) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (272894) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (273914) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (274944) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (275964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (276994) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (278014) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (279034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (280074) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (280884) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (281904) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (282924) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (283954) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (284974) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (286004) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (287024) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (288064) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (288864) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (289894) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (290914) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (291944) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (292964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (293984) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (295014) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (296034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (297094) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (297874) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (298904) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (299934) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (300954) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (301974) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (303004) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (304034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (305044) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (305874) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (306894) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (307914) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (308934) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (309964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (310984) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (312024) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (313054) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (314094) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (314894) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (315924) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (317054) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (318074) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (319094) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (319914) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (320944) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (321964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (323194) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (324664) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (325634) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (325884) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (327074) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (328114) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (329124) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (330594) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (331174) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (331874) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (333004) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (334034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (335064) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (335874) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (336894) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (337924) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (338954) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (339964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (340994) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (342034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (343044) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (344064) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (344884) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (345904) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (346934) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (347954) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (348984) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (350004) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (351044) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (352054) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (352874) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (353894) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (354914) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (355944) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (356964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (358004) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (359014) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (360034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (361084) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (361894) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (362904) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (363934) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (364984) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (365984) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (367014) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (368034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (369054) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (369874) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (370904) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (371924) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (372944) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (373964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (375004) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (376014) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (377034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (378064) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (378884) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (379904) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (380934) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (381954) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (382994) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (384004) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (385024) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (386044) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (387084) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (387904) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (388914) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (389944) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (390964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (391984) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (393024) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (394034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (395064) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (395884) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (396914) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (397934) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (398964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (399984) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (401014) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (402044) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (403054) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (404074) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (404894) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (405914) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (406934) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (407964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (408994) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (410014) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (411054) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (412064) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (412884) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (413904) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (414934) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (415964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (417004) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (417994) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (419034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (420044) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (421074) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (421884) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (422914) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (423934) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (424964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (425984) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (427034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (428034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (429064) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (429874) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (430904) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (431924) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (432954) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (433974) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (434994) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (436024) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (437044) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (438064) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (438894) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (439924) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (440934) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (441964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (442984) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (444014) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (445034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (446054) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (446884) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (447904) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (448924) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (449944) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (450974) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (451994) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (453024) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (454044) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (455074) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (455884) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (456914) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (457934) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (458964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (459984) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (461004) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (462034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (463054) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (463974) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (465004) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (466024) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (467054) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (468114) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (468894) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (469934) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (470944) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (471974) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (472994) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (474024) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (475044) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (476074) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (476904) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (478034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (478954) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (479964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (480994) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (482014) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (483034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (484064) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (484884) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (485914) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (486924) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (488164) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (488964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (489994) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (491014) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (492044) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (493064) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (493894) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (494914) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (495934) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (496954) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (497994) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (499014) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (500024) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (501054) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (501934) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (502894) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (504264) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (504994) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (505964) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (507024) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (508014) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (509034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (510104) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (510884) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (511924) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (512934) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (513974) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (514994) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (516034) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (517044) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (518054) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (518884) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (520114) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+Failed status on line 112: 1. Continuing.
+[0;32mI (521234) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (521894) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (522974) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (524024) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (525014) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (526044) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (527074) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (527874) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (528904) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (529954) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
+[0;32mI (530954) wraith: Rate: 5.00 Hz | Jitter: 85.40 ms | Var: 2048.00 | Gap: 0.75 | Dist: 209.7238 | Level: 2[0m
