@@ -256,8 +256,3 @@ microcontroller middleware reliability
 DDS topic stream anomaly detection
 -->
 
----
-
-## License
-
-Apache-2.0
