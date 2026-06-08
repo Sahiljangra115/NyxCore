@@ -41,7 +41,7 @@ Health supervision in ROS 2 robotic stacks is predominantly binary: a node is re
 
 **Core thesis:** ROS 2 middleware degradation is detectable from its own behavioral signatures *before* it manifests as a hard failure, and that detection is feasible within a sub-8 KB model footprint on a microcontroller-class device.
 
-**Index Terms** — TinyML, embedded anomaly detection, micro-ROS, Micro XRCE-DDS, ROS 2 middleware reliability, on-device inference, behavioral monitoring, fault detection.
+**Index Terms** - TinyML, embedded anomaly detection, micro-ROS, Micro XRCE-DDS, ROS 2 middleware reliability, on-device inference, behavioral monitoring, fault detection.
 
 ---
 
