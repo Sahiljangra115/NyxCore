@@ -2,49 +2,27 @@
 """
 Replay evaluator for fault_campaign.csv.
 Mirrors Wraith logic (Mahalanobis + heartbeat silence aggregation).
+
+Models come from scripts/model_params.json; the silence window comes from
+scripts/fault_schedule.py (same definitions the generator uses).
 """
 
 import csv
-import math
 from collections import defaultdict
 
+import wraith_common
+from wraith_common import HEARTBEAT_TIMEOUT_S
+from fault_schedule import (
+    CSV_SILENCE_TOPIC,
+    CSV_SILENCE_START,
+    CSV_SILENCE_END,
+    CSV_SILENCE_DETECTABLE_FROM,
+)
+
 CSV_PATH = "scripts/fault_campaign.csv"
-HEARTBEAT_TIMEOUT_S = 3
 
-MODELS = {
-    "cmd_vel": {
-        "mean": [20.0, 1.5, 0.0, 0.0],
-        "inv": [1.0, 0.25, 0.01, 100.0],
-        "warn": 3.0,
-        "error": 5.0,
-    },
-    "scan": {
-        "mean": [10.0, 2.0, 0.0, 0.0],
-        "inv": [1.0, 0.25, 0.01, 100.0],
-        "warn": 3.0,
-        "error": 5.0,
-    },
-    "odom": {
-        "mean": [50.0, 0.5, 0.0, 0.0],
-        "inv": [1.0, 0.25, 0.01, 100.0],
-        "warn": 3.0,
-        "error": 5.0,
-    },
-}
-
-
-def level_for(topic, x):
-    m = MODELS[topic]
-    d2 = 0.0
-    for i in range(4):
-        diff = x[i] - m["mean"][i]
-        d2 += m["inv"][i] * diff * diff
-    d = math.sqrt(max(0.0, d2))
-    if d >= m["error"]:
-        return 2
-    if d >= m["warn"]:
-        return 1
-    return 0
+MODELS = wraith_common.load_models()
+AE = wraith_common.load_ae_params()
 
 
 def main():
@@ -82,7 +60,8 @@ def main():
         # apply incoming data
         for topic in topics:
             if topic in by_t[t]:
-                lvl = level_for(topic, by_t[t][topic])
+                # Mirror firmware: per-topic level is worst of both stages
+                lvl = wraith_common.level_for_dual(MODELS[topic], by_t[t][topic], AE)
                 last_level[topic] = lvl
                 last_msg_t[topic] = t
 
@@ -104,16 +83,20 @@ def main():
                 waited = t - monitor_start_t
                 topic_pred = 2 if waited > HEARTBEAT_TIMEOUT_S else 0
 
-            # aggregate GT from available rows; silence GT should be critical in scan window
+            # aggregate GT from available rows; silence GT is critical once
+            # the heartbeat timeout could have elapsed
             if topic in gt_by_t_topic[t]:
                 topic_gt = gt_by_t_topic[t][topic]
             else:
-                topic_gt = 2 if (topic == "scan" and 150 <= t < 160 and t >= 154) else 0
+                in_silence = (topic == CSV_SILENCE_TOPIC
+                              and CSV_SILENCE_START <= t < CSV_SILENCE_END
+                              and t >= CSV_SILENCE_DETECTABLE_FROM)
+                topic_gt = 2 if in_silence else 0
 
             agg_pred = max(agg_pred, topic_pred)
             agg_gt = max(agg_gt, topic_gt)
 
-            if topic == "scan" and topic_pred == 2 and topic_gt == 2:
+            if topic == CSV_SILENCE_TOPIC and topic_pred == 2 and topic_gt == 2:
                 silence_events.append(t)
 
         agg_total += 1

@@ -1,52 +1,25 @@
 #!/usr/bin/env python3
 """
-Synthetic "real-world-like" evaluation harness for Wraith anomaly logic.
+Synthetic evaluation harness for Wraith anomaly logic.
 
 What it tests:
 1) Per-topic feature anomaly classification (clean/warn/error) using current
-   Mahalanobis models and thresholds.
-2) Heartbeat silence detection behavior (> HEARTBEAT_TIMEOUT_US).
+   Mahalanobis models and thresholds (loaded from scripts/model_params.json).
+2) Heartbeat silence detection behavior (> heartbeat timeout).
 
-This script mirrors the scoring rules implemented in main/anomaly.c and
-main/multi_monitor.c.
+CAVEAT (do not cite these numbers as detector accuracy): the test samples are
+generated from the same means the detector uses, with fault magnitudes chosen
+relative to the detection thresholds. That makes this a CIRCULAR sanity check
+of the scoring code, not an evaluation. Real accuracy numbers must come from
+the fault campaign against real (or at least independently generated) traffic.
 """
 
-import math
 import random
-from dataclasses import dataclass
 
+import wraith_common
+from wraith_common import HEARTBEAT_TIMEOUT_US
 
-@dataclass
-class Model:
-    mean: list
-    inv_diag: list
-    warn: float
-    error: float
-
-
-MODELS = {
-    "cmd_vel": Model([20.0, 1.5, 0.0, 0.0], [1.0, 0.25, 0.01, 100.0], 3.0, 5.0),
-    "scan": Model([10.0, 2.0, 0.0, 0.0], [1.0, 0.25, 0.01, 100.0], 3.0, 5.0),
-    "odom": Model([50.0, 0.5, 0.0, 0.0], [1.0, 0.25, 0.01, 100.0], 3.0, 5.0),
-}
-
-HEARTBEAT_TIMEOUT_US = 3_000_000
-
-
-def mahalanobis_distance_diag(model: Model, x: list) -> float:
-    d2 = 0.0
-    for i in range(4):
-        diff = x[i] - model.mean[i]
-        d2 += model.inv_diag[i] * diff * diff
-    return math.sqrt(max(d2, 0.0))
-
-
-def anomaly_level(model: Model, distance: float) -> int:
-    if distance >= model.error:
-        return 2
-    if distance >= model.warn:
-        return 1
-    return 0
+MODELS = wraith_common.load_models()
 
 
 def run_per_topic_test(samples_per_topic: int = 3000, seed: int = 42):
@@ -71,7 +44,7 @@ def run_per_topic_test(samples_per_topic: int = 3000, seed: int = 42):
             else:
                 cls = 2
 
-            x = model.mean[:]
+            x = list(model["mean"])
 
             if cls == 0:
                 for i, s in enumerate(noise_clean):
@@ -89,8 +62,7 @@ def run_per_topic_test(samples_per_topic: int = 3000, seed: int = 42):
                 for i, s in enumerate(noise_error):
                     x[i] += random.gauss(0, s)
 
-            d = mahalanobis_distance_diag(model, x)
-            yp = anomaly_level(model, d)
+            yp = wraith_common.level_for(model, x)
 
             y_true.append(cls)
             y_pred.append(yp)
@@ -181,7 +153,7 @@ def main():
     per_topic = run_per_topic_test()
     silence = run_heartbeat_silence_test()
 
-    print("=== Synthetic per-topic anomaly test ===")
+    print("=== Synthetic per-topic anomaly test (sanity check, see docstring caveat) ===")
     for topic, r in per_topic.items():
         print(
             f"{topic:7s} | exact-3class-acc={r['acc']*100:5.2f}% | "

@@ -1,116 +1,138 @@
 #!/usr/bin/env python3
+"""
+Train the Stage B tiny autoencoder (4 -> 3 -> 4, float32) on a serial
+calibration log and write main/ae_params.h directly (no hand-pasting).
+
+Thresholds are taken from a held-out validation split, not the training set,
+to avoid overfitting them low (the old over-aggression failure mode).
+"""
+
+import argparse
 import sys
-import re
+
 import numpy as np
 import torch
 import torch.nn as nn
 import torch.optim as optim
 
-# Regular expression to match ANSI escape codes (colors)
-ANSI_ESCAPE_RE = re.compile(r'\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])')
+import wraith_common
 
-def parse_serial_log(filepath):
-    """Parse Rate/Jitter/Var/Gap lines from ESP32 serial calibration log."""
-    features = []
-    with open(filepath, 'r') as f:
-        for line in f:
-            # Strip color escape codes first
-            clean_line = ANSI_ESCAPE_RE.sub('', line)
-            
-            if 'wraith: Rate:' not in clean_line:
-                continue
-            parts = clean_line.strip().split('|')
-            if len(parts) < 4:
-                continue
-            try:
-                # Extract rate
-                rate_part = parts[0].split('Rate:')[1].replace('Hz', '').strip()
-                rate = float(rate_part)
-                
-                # Extract jitter
-                jitter_part = parts[1].split('Jitter:')[1].replace('ms', '').strip()
-                jitter = float(jitter_part)
-                
-                # Extract variance
-                var_part = parts[2].split('Var:')[1].strip()
-                var = float(var_part)
-                
-                # Extract gap rate
-                gap_part = parts[3].split('Gap:')[1].strip()
-                gap = float(gap_part)
-                
-                features.append([rate, jitter, var, gap])
-            except (ValueError, IndexError) as e:
-                continue
-    return np.array(features)
+AE_HEADER_PATH = wraith_common.REPO_ROOT / "main" / "ae_params.h"
+
 
 class TinyAutoencoder(nn.Module):
     def __init__(self):
         super().__init__()
-        # Encoder: 4 inputs -> 3 bottleneck
         self.encoder = nn.Linear(4, 3)
-        # Decoder: 3 bottleneck -> 4 outputs
         self.decoder = nn.Linear(3, 4)
 
     def forward(self, x):
         z = torch.tanh(self.encoder(x))
         return self.decoder(z)
 
-def main():
-    if len(sys.argv) < 2:
-        print("Usage: python3 train_autoencoder.py <serial_log_file>")
-        sys.exit(1)
 
-    filepath = sys.argv[1]
-    raw_data = parse_serial_log(filepath)
-    print(f"Loaded {len(raw_data)} samples from {filepath}")
+def write_ae_header(enc_w, enc_b, dec_w, dec_b, warn, error, path=AE_HEADER_PATH):
+    def row(vals):
+        return ", ".join(f"{v:.6f}f" for v in vals)
+
+    lines = [
+        "#ifndef AE_PARAMS_H",
+        "#define AE_PARAMS_H",
+        "",
+        "// Autoencoder (Stage B) trained constants, float32.",
+        "// Weights are shared across topics; per-topic normalization bounds",
+        "// live in model_params.h (generated alongside the Mahalanobis models).",
+        "//",
+        "// GENERATED FILE -- do not hand-edit.",
+        "// Regenerate with: python3 scripts/train_autoencoder.py <log> --topic <name>",
+        "",
+        "static const float enc_weights[3][4] = {",
+    ]
+    for i in range(3):
+        lines.append(f"    {{{row(enc_w[i])}}},")
+    lines += [
+        "};",
+        f"static const float enc_bias[3] = {{{row(enc_b)}}};",
+        "",
+        "static const float dec_weights[4][3] = {",
+    ]
+    for i in range(4):
+        lines.append(f"    {{{row(dec_w[i])}}},")
+    lines += [
+        "};",
+        f"static const float dec_bias[4] = {{{row(dec_b)}}};",
+        "",
+        f"static const float AE_WARN_THRESHOLD = {warn:.6f}f;",
+        f"static const float AE_ERROR_THRESHOLD = {error:.6f}f;",
+        "",
+        "#endif // AE_PARAMS_H",
+    ]
+    with open(path, "w") as fp:
+        fp.write("\n".join(lines) + "\n")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Train Stage B tiny autoencoder")
+    parser.add_argument("logfile", help="ESP32 serial calibration log")
+    parser.add_argument("--topic", required=True, choices=["cmd_vel", "scan", "odom"],
+                        help="topic the calibration log was recorded from "
+                             "(selects per-topic normalization bounds)")
+    parser.add_argument("--epochs", type=int, default=500)
+    parser.add_argument("--val-fraction", type=float, default=0.2,
+                        help="held-out fraction used only for thresholds")
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--dry-run", action="store_true",
+                        help="train and report but do not write ae_params.h")
+    args = parser.parse_args()
+
+    raw_data = np.array(wraith_common.parse_serial_log(args.logfile))
+    print(f"Loaded {len(raw_data)} samples from {args.logfile}")
 
     if len(raw_data) < 10:
         print("ERROR: Need at least 10 samples to train model.")
         sys.exit(1)
 
-    # Robust physical normalization ranges to handle zero-variance calibration data:
-    # Rate: norm to [0, 40] Hz (centered around 20)
-    # Jitter: norm to [0, 20] ms (healthy is 1.5)
-    # Var: norm to [0, 1000] (healthy is 0)
-    # Gap: norm to [0, 1.0] (healthy is 0)
-    mins = np.array([0.0, 0.0, 0.0, 0.0])
-    ranges = np.array([40.0, 20.0, 1000.0, 1.0])
+    # Per-topic normalization, same bounds the firmware uses (model_params.h).
+    # Healthy rate lands at 0.5 for every topic, so the trained weights are
+    # valid across topics despite different Hz baselines.
+    norm = wraith_common.ae_norm_for(wraith_common.load_models()[args.topic])
+    mins = np.array(norm["norm_min"])
+    ranges = np.array(norm["norm_range"])
 
-    # Normalize data
-    data = (raw_data - mins) / ranges
-    data = np.clip(data, 0.0, 1.0)
+    data = np.clip((raw_data - mins) / ranges, 0.0, 1.0)
 
-    # Convert to PyTorch Tensor
-    data_t = torch.FloatTensor(data)
+    # Held-out split: thresholds must come from data the model never trained on.
+    rng = np.random.default_rng(args.seed)
+    idx = rng.permutation(len(data))
+    n_val = max(1, int(len(data) * args.val_fraction))
+    val_t = torch.FloatTensor(data[idx[:n_val]])
+    train_t = torch.FloatTensor(data[idx[n_val:]])
+    print(f"Split: {len(train_t)} train / {len(val_t)} validation")
 
-    # Train model
+    torch.manual_seed(args.seed)
     model = TinyAutoencoder()
     optimizer = optim.Adam(model.parameters(), lr=0.01)
     criterion = nn.MSELoss()
 
     print("Training autoencoder...")
-    for epoch in range(500):
+    for epoch in range(args.epochs):
         model.train()
         optimizer.zero_grad()
-        output = model(data_t)
-        loss = criterion(output, data_t)
+        output = model(train_t)
+        loss = criterion(output, train_t)
         loss.backward()
         optimizer.step()
-
         if (epoch + 1) % 100 == 0:
-            print(f"  Epoch {epoch+1}/500, Loss: {loss.item():.6f}")
+            print(f"  Epoch {epoch+1}/{args.epochs}, Loss: {loss.item():.6f}")
 
-    # Compute reconstruction errors
+    # Thresholds from validation reconstruction errors.
     model.eval()
     with torch.no_grad():
-        reconstructions = model(data_t)
-        # Sum squared errors per sample
-        errors = torch.sum((data_t - reconstructions) ** 2, dim=1).numpy()
+        recon = model(val_t)
+        errors = torch.sum((val_t - recon) ** 2, dim=1).numpy()
 
-    # Determine thresholds using percentiles
-    warn_threshold = np.percentile(errors, 95)
-    error_threshold = np.percentile(errors, 99)
+    warn_threshold = float(np.percentile(errors, 95))
+    error_threshold = float(np.percentile(errors, 99))
 
     # Safeguard thresholds if they are extremely close to zero
     if warn_threshold < 0.005:
@@ -118,44 +140,24 @@ def main():
     if error_threshold < 0.01:
         error_threshold = 0.03
 
-    print(f"\nModel Thresholds:")
+    print(f"\nModel Thresholds (from validation split):")
     print(f"  WARN:  {warn_threshold:.6f}")
     print(f"  ERROR: {error_threshold:.6f}")
 
-    # Extract weights & biases
-    enc_w = model.encoder.weight.detach().numpy()
-    enc_b = model.encoder.bias.detach().numpy()
-    dec_w = model.decoder.weight.detach().numpy()
-    dec_b = model.decoder.bias.detach().numpy()
+    if args.dry_run:
+        print("\n--dry-run: ae_params.h left untouched.")
+        return
 
-    print("\n// ========== PASTE INTO AUTOENCODER.C ==========")
-    print(f"static const float norm_min[4] = {{{mins[0]:.6f}f, {mins[1]:.6f}f, {mins[2]:.6f}f, {mins[3]:.6f}f}};")
-    print(f"static const float norm_range[4] = {{{ranges[0]:.6f}f, {ranges[1]:.6f}f, {ranges[2]:.6f}f, {ranges[3]:.6f}f}};")
-    print("")
-    
-    print("static const float enc_weights[3][4] = {")
-    for i in range(3):
-        row_str = ", ".join(f"{enc_w[i][j]:.6f}f" for j in range(4))
-        print(f"    {{{row_str}}},")
-    print("};")
-    
-    enc_bias_str = ", ".join(f"{enc_b[i]:.6f}f" for i in range(3))
-    print(f"static const float enc_bias[3] = {{{enc_bias_str}}};")
-    print("")
+    write_ae_header(
+        model.encoder.weight.detach().numpy(),
+        model.encoder.bias.detach().numpy(),
+        model.decoder.weight.detach().numpy(),
+        model.decoder.bias.detach().numpy(),
+        warn_threshold, error_threshold,
+    )
+    print(f"\nWrote {AE_HEADER_PATH}")
+    print("Rebuild + flash the firmware to apply.")
 
-    print("static const float dec_weights[4][3] = {")
-    for i in range(4):
-        row_str = ", ".join(f"{dec_w[i][j]:.6f}f" for j in range(3))
-        print(f"    {{{row_str}}},")
-    print("};")
-
-    dec_bias_str = ", ".join(f"{dec_b[i]:.6f}f" for i in range(4))
-    print(f"static const float dec_bias[4] = {{{dec_bias_str}}};")
-    print("")
-
-    print(f"static const float AE_WARN_THRESHOLD = {warn_threshold:.6f}f;")
-    print(f"static const float AE_ERROR_THRESHOLD = {error_threshold:.6f}f;")
-    print("// ==============================================\n")
 
 if __name__ == '__main__':
     main()

@@ -6,6 +6,9 @@ Publishes to:
   /wraith/features/scan
   /wraith/features/odom
 
+The scenario timeline lives in scripts/fault_schedule.py (shared with
+analyze_rosbag_live.py so ground truth cannot drift).
+
 Designed for real-time demos against ESP32 Wraith.
 """
 
@@ -14,6 +17,8 @@ import random
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Float32MultiArray
+
+from fault_schedule import live_scenario_for, live_drift_progress
 
 
 class LiveFaultCampaignPublisher(Node):
@@ -37,25 +42,6 @@ class LiveFaultCampaignPublisher(Node):
     def noisy(self, v, s):
         return v + random.gauss(0, s)
 
-    def scenario(self, topic, t):
-        if t < 20:
-            return 'clean'
-        if 20 <= t < 35 and topic == 'cmd_vel':
-            return 'jitter_spike'
-        if 35 <= t < 50 and topic == 'scan':
-            return 'payload_burst'
-        if 50 <= t < 65 and topic == 'odom':
-            return 'gap_spike'
-        if 65 <= t < 85 and topic in ['cmd_vel', 'scan']:
-            return 'rate_drop'
-        if 85 <= t < 105 and topic == 'odom':
-            return 'rate_jump'
-        if 105 <= t < 130 and topic == 'scan':
-            return 'drift'
-        if 130 <= t < 140 and topic == 'scan':
-            return 'silent'
-        return 'clean'
-
     def inject(self, f, sc, t):
         if sc == 'jitter_spike':
             f[1] += 10.0
@@ -68,7 +54,7 @@ class LiveFaultCampaignPublisher(Node):
         elif sc == 'rate_jump':
             f[0] *= 1.8
         elif sc == 'drift':
-            p = min(1.0, max(0.0, (t - 105) / 25.0))
+            p = live_drift_progress(t)
             f[0] *= (1.0 - 0.4 * p)
             f[1] += 7.0 * p
             f[2] += 180.0 * p
@@ -76,7 +62,7 @@ class LiveFaultCampaignPublisher(Node):
         return f
 
     def publish_topic(self, topic, pub):
-        sc = self.scenario(topic, self.t)
+        sc = live_scenario_for(topic, self.t)
         if sc == 'silent':
             return
         base = self.base(topic)

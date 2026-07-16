@@ -1,6 +1,8 @@
 #include <string.h>
 #include <stdio.h>
+#include <stdint.h>
 #include <unistd.h>
+#include <assert.h>
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -23,118 +25,72 @@
 #include "anomaly.h"
 #include "autoencoder.h"
 #include "multi_monitor.h"
+#include "model_params.h"
 
 #ifdef CONFIG_MICRO_ROS_ESP_XRCE_DDS_MIDDLEWARE
 #include <rmw_microros/rmw_microros.h>
 #include <uros_network_interfaces.h>
 #endif
 
-#define RCCHECK(fn) { rcl_ret_t temp_rc = fn; if((temp_rc != RCL_RET_OK)){printf("Failed status on line %d: %d. Aborting.\n",__LINE__,(int)temp_rc);vTaskDelete(NULL);}}
+// A watchdog whose failure mode is silent death defeats its own purpose:
+// on any unrecoverable RCL error, reboot so the node comes back by itself
+// (e.g. agent unreachable at boot, WiFi drop during session init).
+#define RCCHECK(fn) { rcl_ret_t temp_rc = fn; if((temp_rc != RCL_RET_OK)){ \
+    ESP_LOGE(TAG, "RCL failure at line %d: %d. Restarting in 5 s.", __LINE__, (int)temp_rc); \
+    vTaskDelay(pdMS_TO_TICKS(5000)); \
+    esp_restart(); }}
 #define RCSOFTCHECK(fn) { rcl_ret_t temp_rc = fn; if((temp_rc != RCL_RET_OK)){printf("Failed status on line %d: %d. Continuing.\n",__LINE__,(int)temp_rc);}}
+
+#define NUM_MONITORED_TOPICS 3
+_Static_assert(NUM_MONITORED_TOPICS <= MAX_TOPICS, "monitored topics exceed MAX_TOPICS");
 
 static const char *TAG = "wraith";
 
 // --- Global Multi-Topic Monitor Variables ---
 static multi_monitor_t mm;
-static rcl_subscription_t subs[3];
-static std_msgs__msg__Float32MultiArray msg_buffers[3];
-static float sub_data_buffers[3][4];
+static rcl_subscription_t subs[NUM_MONITORED_TOPICS];
+static std_msgs__msg__Float32MultiArray msg_buffers[NUM_MONITORED_TOPICS];
+static float sub_data_buffers[NUM_MONITORED_TOPICS][4];
 static rcl_timer_t diag_timer;
 
 static volatile bool is_active = false;
 
 // --- Global Diagnostics Publisher Variables ---
+// Key-values: aggregate + per-topic scores, both stages (Mahalanobis + AE)
+#define NUM_DIAG_KV (2 * (NUM_MONITORED_TOPICS + 1))
 static rcl_publisher_t diag_publisher;
 static diagnostic_msgs__msg__DiagnosticStatus diag_msg;
-static diagnostic_msgs__msg__KeyValue diag_key_values[4];
+static diagnostic_msgs__msg__KeyValue diag_key_values[NUM_DIAG_KV];
 
 // Global static string buffers to prevent stack deallocation crashes
-static char diag_value_buffers[4][16];
+static char diag_value_buffers[NUM_DIAG_KV][16];
 static char diag_name_buffer[16];
 static char diag_message_buffer[16];
 
-// --- Per-Topic Mahalanobis Models ---
-
-static const mahalanobis_model_t cmd_vel_model = {
-    .mean = {20.000000f, 1.500000f, 0.000000f, 0.000000f},
-    .inv_cov = {
-        {1.000000f, 0.000000f, 0.000000f, 0.000000f},
-        {0.000000f, 0.250000f, 0.000000f, 0.000000f},
-        {0.000000f, 0.000000f, 0.010000f, 0.000000f},
-        {0.000000f, 0.000000f, 0.000000f, 100.000000f},
-    },
-    .warn_threshold = 3.0000f,
-    .error_threshold = 5.0000f,
-};
-
-static const mahalanobis_model_t scan_model = {
-    .mean = {10.000000f, 2.000000f, 0.000000f, 0.000000f},
-    .inv_cov = {
-        {1.000000f, 0.000000f, 0.000000f, 0.000000f},
-        {0.000000f, 0.250000f, 0.000000f, 0.000000f},
-        {0.000000f, 0.000000f, 0.010000f, 0.000000f},
-        {0.000000f, 0.000000f, 0.000000f, 100.000000f},
-    },
-    .warn_threshold = 3.0000f,
-    .error_threshold = 5.0000f,
-};
-
-static const mahalanobis_model_t odom_model = {
-    .mean = {50.000000f, 0.500000f, 0.000000f, 0.000000f},
-    .inv_cov = {
-        {1.000000f, 0.000000f, 0.000000f, 0.000000f},
-        {0.000000f, 0.250000f, 0.000000f, 0.000000f},
-        {0.000000f, 0.000000f, 0.010000f, 0.000000f},
-        {0.000000f, 0.000000f, 0.000000f, 100.000000f},
-    },
-    .warn_threshold = 3.0000f,
-    .error_threshold = 5.0000f,
-};
-
 // ============================================================
-// TELEMETRY CALLBACKS (one per topic)
+// TELEMETRY CALLBACK (shared; topic index passed as context)
 // ============================================================
 
-void cmd_vel_callback(const void * msgin)
+static void feature_callback(const void * msgin, void * context)
 {
     if (!is_active) return;
     const std_msgs__msg__Float32MultiArray * msg = (const std_msgs__msg__Float32MultiArray *) msgin;
     if (msg->data.size != 4) return;
 
-    float score = mahalanobis_distance(&(mm.topics[0].model), msg->data.data);
-    int level = anomaly_level(&(mm.topics[0].model), score);
+    int idx = (int)(intptr_t)context;
+    monitored_topic_t *t = &mm.topics[idx];
 
-    mm.topics[0].last_score = score;
-    mm.topics[0].last_level = level;
-    multi_monitor_record_message(&mm, 0, esp_timer_get_time());
-}
+    // Stage A: Mahalanobis distance against the learned baseline
+    float score = mahalanobis_distance(&t->model, msg->data.data);
+    t->last_score = score;
+    t->last_level = anomaly_level(&t->model, score);
 
-void scan_callback(const void * msgin)
-{
-    if (!is_active) return;
-    const std_msgs__msg__Float32MultiArray * msg = (const std_msgs__msg__Float32MultiArray *) msgin;
-    if (msg->data.size != 4) return;
+    // Stage B: autoencoder reconstruction error (per-topic normalization)
+    float ae = autoencoder_score(msg->data.data, &t->ae_norm);
+    t->last_ae_score = ae;
+    t->last_ae_level = autoencoder_level(ae);
 
-    float score = mahalanobis_distance(&(mm.topics[1].model), msg->data.data);
-    int level = anomaly_level(&(mm.topics[1].model), score);
-
-    mm.topics[1].last_score = score;
-    mm.topics[1].last_level = level;
-    multi_monitor_record_message(&mm, 1, esp_timer_get_time());
-}
-
-void odom_callback(const void * msgin)
-{
-    if (!is_active) return;
-    const std_msgs__msg__Float32MultiArray * msg = (const std_msgs__msg__Float32MultiArray *) msgin;
-    if (msg->data.size != 4) return;
-
-    float score = mahalanobis_distance(&(mm.topics[2].model), msg->data.data);
-    int level = anomaly_level(&(mm.topics[2].model), score);
-
-    mm.topics[2].last_score = score;
-    mm.topics[2].last_level = level;
-    multi_monitor_record_message(&mm, 2, esp_timer_get_time());
+    multi_monitor_record_message(&mm, (uint8_t)idx, esp_timer_get_time());
 }
 
 // ============================================================
@@ -159,13 +115,25 @@ void diag_timer_callback(rcl_timer_t * timer, int64_t last_call_time)
         }
         diag_msg.message.size = strlen(diag_message_buffer);
 
-        // 3. Format scores into static value string buffers
-        snprintf(diag_value_buffers[0], sizeof(diag_value_buffers[0]), "%.3f", mm.aggregate_score);
-        snprintf(diag_value_buffers[1], sizeof(diag_value_buffers[1]), "%.3f", mm.topics[0].last_score);
-        snprintf(diag_value_buffers[2], sizeof(diag_value_buffers[2]), "%.3f", mm.topics[1].last_score);
-        snprintf(diag_value_buffers[3], sizeof(diag_value_buffers[3]), "%.3f", mm.topics[2].last_score);
+        // Log aggregate health only when it changes (the actual event of interest)
+        static int prev_level = -1;
+        if (mm.aggregate_level != prev_level) {
+            ESP_LOGI(TAG, "Aggregate health -> %s (level %d, score %.3f)",
+                     diag_message_buffer, mm.aggregate_level, mm.aggregate_score);
+            prev_level = mm.aggregate_level;
+        }
 
-        for (int i = 0; i < 4; i++) {
+        // 3. Format scores into static value string buffers
+        // Layout: [agg_mah, agg_ae, topic0_mah, topic0_ae, topic1_mah, ...]
+        snprintf(diag_value_buffers[0], sizeof(diag_value_buffers[0]), "%.3f", mm.aggregate_score);
+        snprintf(diag_value_buffers[1], sizeof(diag_value_buffers[1]), "%.3f", mm.aggregate_ae_score);
+        for (int i = 0; i < NUM_MONITORED_TOPICS; i++) {
+            snprintf(diag_value_buffers[2 * i + 2], sizeof(diag_value_buffers[0]),
+                     "%.3f", mm.topics[i].last_score);
+            snprintf(diag_value_buffers[2 * i + 3], sizeof(diag_value_buffers[0]),
+                     "%.3f", mm.topics[i].last_ae_score);
+        }
+        for (int i = 0; i < NUM_DIAG_KV; i++) {
             diag_key_values[i].value.size = strlen(diag_value_buffers[i]);
         }
 
@@ -182,26 +150,24 @@ void diag_timer_callback(rcl_timer_t * timer, int64_t last_call_time)
     }
 }
 
-// Callback function pointer array for executor registration loop
-static void (*topic_callbacks[3])(const void *) = {
-    cmd_vel_callback,
-    scan_callback,
-    odom_callback
-};
-
 // ============================================================
 // LIFECYCLE CALLBACKS (API expects int (*)(void) return type)
 // ============================================================
+// Note: model constants are compiled into the firmware (model_params.h);
+// configure is a hook reserved for future runtime model loading.
 
 int on_configure(void)
 {
-    ESP_LOGI(TAG, ">>> CONFIGURE: Initializing memory and loading configurations");
+    ESP_LOGI(TAG, ">>> CONFIGURE: (models are compiled in; nothing to load)");
     return RCL_RET_OK;
 }
 
 int on_activate(void)
 {
-    ESP_LOGI(TAG, ">>> ACTIVATE: Enabling publishers, timers, and data subscription");
+    ESP_LOGI(TAG, ">>> ACTIVATE: Resetting monitor state, enabling scoring");
+    // Fresh start: without this, a deactivate/activate cycle inherits stale
+    // silence verdicts (score 999 / level 2) and publishes a false critical.
+    multi_monitor_reset(&mm);
     is_active = true;
     return RCL_RET_OK;
 }
@@ -258,30 +224,35 @@ void micro_ros_task(void *arg)
     ));
 
     // --- Initialize Multi-Monitor ---
+    const mahalanobis_model_t *models[NUM_MONITORED_TOPICS] = {
+        &cmd_vel_model, &scan_model, &odom_model
+    };
+    const ae_norm_t *ae_norms[NUM_MONITORED_TOPICS] = {
+        &cmd_vel_ae_norm, &scan_ae_norm, &odom_ae_norm
+    };
+    const char *monitor_names[NUM_MONITORED_TOPICS] = {"/cmd_vel", "/scan", "/odom"};
+
     multi_monitor_init(&mm);
-    if (multi_monitor_add_topic(&mm, "/cmd_vel", &cmd_vel_model) < 0) {
-        ESP_LOGE(TAG, "Failed to add /cmd_vel monitor topic");
-        vTaskDelete(NULL);
-    }
-    if (multi_monitor_add_topic(&mm, "/scan", &scan_model) < 0) {
-        ESP_LOGE(TAG, "Failed to add /scan monitor topic");
-        vTaskDelete(NULL);
-    }
-    if (multi_monitor_add_topic(&mm, "/odom", &odom_model) < 0) {
-        ESP_LOGE(TAG, "Failed to add /odom monitor topic");
-        vTaskDelete(NULL);
+    for (int i = 0; i < NUM_MONITORED_TOPICS; i++) {
+        if (multi_monitor_add_topic(&mm, monitor_names[i], models[i], ae_norms[i]) < 0) {
+            ESP_LOGE(TAG, "Failed to add %s monitor topic. Restarting in 5 s.", monitor_names[i]);
+            vTaskDelay(pdMS_TO_TICKS(5000));
+            esp_restart();
+        }
     }
 
     // --- Initialize Subscription Message Buffers ---
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < NUM_MONITORED_TOPICS; i++) {
         msg_buffers[i].data.data = sub_data_buffers[i];
         msg_buffers[i].data.size = 0;
         msg_buffers[i].data.capacity = 4;
     }
 
-    // --- Initialize 3 Subscriptions ---
-    const char *topic_names[] = {"/wraith/features/cmd_vel", "/wraith/features/scan", "/wraith/features/odom"};
-    for (int i = 0; i < 3; i++) {
+    // --- Initialize Subscriptions ---
+    const char *topic_names[NUM_MONITORED_TOPICS] = {
+        "/wraith/features/cmd_vel", "/wraith/features/scan", "/wraith/features/odom"
+    };
+    for (int i = 0; i < NUM_MONITORED_TOPICS; i++) {
         RCCHECK(rclc_subscription_init_default(
             &subs[i],
             &my_node,
@@ -309,9 +280,14 @@ void micro_ros_task(void *arg)
     diag_msg.message.size = 0;
     diag_msg.message.capacity = sizeof(diag_message_buffer);
 
-    // Key-value pairs: aggregate + per-topic scores
-    const char *keys[4] = {"agg_score", "cmd_vel_score", "scan_score", "odom_score"};
-    for (int i = 0; i < 4; i++) {
+    // Key-value pairs: aggregate + per-topic scores, both stages
+    const char *keys[NUM_DIAG_KV] = {
+        "agg_score", "agg_ae",
+        "cmd_vel_score", "cmd_vel_ae",
+        "scan_score", "scan_ae",
+        "odom_score", "odom_ae",
+    };
+    for (int i = 0; i < NUM_DIAG_KV; i++) {
         diag_key_values[i].key.data = (char *)keys[i];
         diag_key_values[i].key.size = strlen(keys[i]);
         diag_key_values[i].key.capacity = strlen(keys[i]) + 1;
@@ -322,8 +298,8 @@ void micro_ros_task(void *arg)
     }
 
     diag_msg.values.data = diag_key_values;
-    diag_msg.values.size = 4;
-    diag_msg.values.capacity = 4;
+    diag_msg.values.size = NUM_DIAG_KV;
+    diag_msg.values.capacity = NUM_DIAG_KV;
 
     // --- Initialize Diagnostic Timer (1-second period) ---
     RCCHECK(rclc_timer_init_default(
@@ -350,13 +326,14 @@ void micro_ros_task(void *arg)
     RCCHECK(rclc_lifecycle_register_on_deactivate(&lifecycle_node, &on_deactivate));
     RCCHECK(rclc_lifecycle_register_on_cleanup(&lifecycle_node, &on_cleanup));
 
-    // Register all 3 subscription callbacks with the executor
-    for (int i = 0; i < 3; i++) {
-        RCCHECK(rclc_executor_add_subscription(
+    // One shared callback for all subscriptions; topic index rides in context
+    for (int i = 0; i < NUM_MONITORED_TOPICS; i++) {
+        RCCHECK(rclc_executor_add_subscription_with_context(
             &executor,
             &subs[i],
             &msg_buffers[i],
-            topic_callbacks[i],
+            feature_callback,
+            (void *)(intptr_t)i,
             ON_NEW_DATA
         ));
     }
@@ -364,7 +341,8 @@ void micro_ros_task(void *arg)
     // Register diagnostic timer with the executor
     RCCHECK(rclc_executor_add_timer(&executor, &diag_timer));
 
-    ESP_LOGI(TAG, "Wraith multi-topic lifecycle node started. Monitoring %d topics. State: UNCONFIGURED", 3);
+    ESP_LOGI(TAG, "Wraith multi-topic lifecycle node started. Monitoring %d topics. State: UNCONFIGURED",
+             NUM_MONITORED_TOPICS);
 
     while (1) {
         rclc_executor_spin_some(&executor, RCL_MS_TO_NS(100));

@@ -66,7 +66,7 @@ A per-signal z-score watches each feature in isolation. A learned model captures
 ## 2. Key Contributions
 
 1. **Behavioral telemetry as an anomaly-input domain.** We formalize a 4-dimensional per-topic feature vector (rate, jitter, payload variance, gap rate) derived from XRCE-DDS stream metadata, requiring no access to message content.
-2. **Dual on-device scoring path.** A deterministic Mahalanobis-distance baseline for explainable, low-overhead detection, plus an offline-trained tiny autoencoder with hand-written C inference for learned, correlation-aware scoring.
+2. **Dual on-device scoring path.** A deterministic Mahalanobis-distance baseline for explainable, low-overhead detection, plus an offline-trained tiny autoencoder with hand-written C inference for learned scoring. Both run per message on the MCU; per-topic scores from both stages are published in `/diagnostics` key-values, so the Stage A vs Stage B ablation falls out of the logs.
 3. **Lifecycle-managed deployment.** The detector is a micro-ROS managed node (`configure → activate → deactivate → cleanup`), allowing remote start/stop/reconfigure over the network without reflashing.
 4. **Multi-topic aggregation with a silence watchdog.** Per-topic scores are aggregated with worst-case diagnostic leveling, and a silence timeout escalates an unresponsive topic to a warning state.
 5. **Reproducible fault-injection evaluation.** A scripted fault campaign induces controlled degradation and measures detector response, included in this repository for reproducibility.
@@ -112,7 +112,7 @@ The MCU is not merely the compute platform; it is the *independent observer*. It
 | Wireless | WiFi 4 (802.11 b/g/n, 2.4 GHz) + BLE 5 | UDP transport to the micro-ROS Agent |
 | USB | USB-OTG / USB-Serial-JTAG | Flashing and serial monitoring |
 
-> **Note on the platform change.** Earlier design iterations targeted the ESP32-C6 (RISC-V). The current target is the ESP32-S3, which is **Xtensa LX7, not RISC-V**, and is **WiFi 4, not WiFi 6**. Architecture-specific claims in this document reflect the S3. See Section 8 for one consequence of this change.
+> **Platform status (honest).** The **paper target is the ESP32-S3** (Xtensa LX7, WiFi 4, not WiFi 6). Development and testing currently run on the hardware at hand: a **plain ESP32** (Xtensa LX6, `sdkconfig` presently targets `esp32`) and an **ESP32-C6** (RISC-V, requires the `rmw_microxrcedds` patch in Section 8, applied in this tree). The firmware is target-portable ESP-IDF C with no architecture-specific code; all S3-specific numbers reported in a paper (latency, footprint, power) must be measured on an S3 before submission. Earlier design iterations targeted the C6 exclusively; the S3 was chosen for its maturity in micro-ROS support.
 
 ### 4.1 Approximate SRAM budget
 
@@ -145,11 +145,11 @@ Features are normalized against bounds established during a calibration pass bef
 
 ### 5.2 Anomaly scoring
 
-**Stage A — Mahalanobis baseline (deterministic).**
-Mean vector and inverse covariance are computed offline from healthy traffic and stored as a small constant block in flash. On-device scoring is a single matrix multiply yielding a scalar distance. No on-device training, fully deterministic, easy to debug, sub-1 KB footprint.
+**Stage A: Mahalanobis baseline (deterministic).**
+Mean vector and inverse covariance are computed offline from healthy traffic and compiled into the firmware as constants (`main/model_params.h`, generated from `scripts/model_params.json`). On-device scoring is a single matrix multiply yielding a scalar distance. No on-device training, fully deterministic, easy to debug, sub-1 KB footprint. Current constants are synthetic placeholders with a diagonal covariance; real off-diagonal covariance lands with field calibration.
 
-**Stage B — Tiny autoencoder (learned).**
-A 4 → 3 → 4 autoencoder with tanh activations and int8 weights (~100 parameters, < 512 B). Trained offline on collected healthy traffic, quantized, and written to flash. Reconstruction error is the anomaly score. The forward pass is implemented manually in C; no inference framework is required at this scale.
+**Stage B: Tiny autoencoder (learned).**
+A 4 → 3 → 4 autoencoder with tanh activations and float32 weights (~100 parameters, < 512 B). Trained offline on collected healthy traffic, compiled into the firmware as constants (`main/ae_params.h`). Reconstruction error is the anomaly score. The forward pass is implemented manually in C; no inference framework is required at this scale. Weights are shared across topics; each topic normalizes its features into a common [0,1] space with per-topic bounds (rate range = 2× healthy baseline, so healthy traffic sits at 0.5 regardless of a topic's Hz). Both stages run on-device per message, and both scores are published per topic in `/diagnostics` key-values, giving the built-in A/B ablation for free. **Caveat:** current weights are trained on synthetic mock traffic; real-data retraining is the open calibration task.
 
 Stage A validates the end-to-end pipeline; Stage B upgrades scoring quality once real traffic data is available. Total model footprint stays under 8 KB.
 
@@ -157,10 +157,10 @@ Stage A validates the end-to-end pipeline; Stage B upgrades scoring quality once
 
 ```text
 Unconfigured
-   │ configure()    load model weights from flash into RAM
+   │ configure()    hook reserved for runtime model loading (constants are compiled in)
    ▼
 Inactive
-   │ activate()     start feature-extraction timer, begin monitoring
+   │ activate()     reset monitor state, begin scoring and publishing
    ▼
 Active             continuous inference, publishing anomaly score
    │ deactivate()   stop timer, freeze state
@@ -214,9 +214,14 @@ The campaign injects controlled degradation (rate reduction, induced jitter, mes
 ├── main/                        # firmware (ESP-IDF component)
 │   ├── wraith.c                 # lifecycle node entry point
 │   ├── anomaly.c / .h           # Mahalanobis baseline
-│   ├── autoencoder.c / .h       # tiny int8 autoencoder inference
+│   ├── autoencoder.c / .h       # tiny float32 autoencoder inference
+│   ├── model_params.h           # generated from scripts/model_params.json
+│   ├── ae_params.h              # generated by scripts/train_autoencoder.py
 │   └── multi_monitor.c / .h     # multi-topic aggregation + silence watchdog
 ├── scripts/                     # offline training + evaluation (host-side)
+│   ├── wraith_common.py         # shared parsing + model loading + header codegen
+│   ├── fault_schedule.py        # single source of truth for campaign timelines
+│   ├── model_params.json        # single source of truth for Stage A models
 │   ├── mock_telemetry_publisher.py
 │   ├── live_fault_campaign_publisher.py
 │   ├── generate_fault_campaign_csv.py
@@ -231,18 +236,18 @@ The campaign injects controlled degradation (rate reduction, induced jitter, mes
 
 ---
 
-## 8. Known Issue (RISC-V only, not applicable to ESP32-S3)
+## 8. Known Issue (RISC-V targets, patched in this tree)
 
 A confirmed defect in `rmw_microxrcedds` affects **RISC-V** targets (e.g. ESP32-C3 / C6). A float cast in `rmw_wait.c` triggers an illegal-instruction *Guru Meditation* crash because the FPU is inactive in that execution context:
 
 ```c
 // problematic on RISC-V targets
 int32_t per_session_timeout = (int32_t)((float)timeout.i32 / (float)available_contexts);
-// integer-only fix
-int32_t per_session_timeout = timeout.i32 / available_contexts;
+// integer-only fix (applied in this repository)
+int32_t per_session_timeout = timeout.i32 / (int32_t)available_contexts;
 ```
 
-The current target, **ESP32-S3, is Xtensa, not RISC-V**, so this specific crash does not apply. The note is retained for anyone porting Wraith back to a RISC-V ESP32. Verify your `rmw_microxrcedds` revision before long stability runs regardless.
+Because the ESP32-C6 is one of our active test boards, the integer-only fix is **already applied** to the vendored source at `components/micro_ros_espidf_component/micro_ros_src/src/rmw_microxrcedds/rmw_microxrcedds_c/src/rmw_wait.c`. It takes effect when `libmicroros` is rebuilt for a target (any `idf.py set-target` switch forces that). Xtensa targets (ESP32, ESP32-S3) are unaffected either way; the fix is semantically identical there.
 
 ---
 
@@ -252,6 +257,8 @@ The current target, **ESP32-S3, is Xtensa, not RISC-V**, so this specific crash 
 
 ```bash
 # from repository root
+# pick the board you are flashing: esp32 | esp32c6 | esp32s3
+# (set-target switches force a libmicroros rebuild for that architecture)
 idf.py set-target esp32s3
 idf.py build
 idf.py flash monitor
@@ -322,9 +329,10 @@ ros2 topic echo /diagnostics
 | Lifecycle node integration | done |
 | Multi-topic monitoring | done |
 | Silence watchdog + aggregation | done |
-| Mahalanobis baseline (Stage A) | done |
-| Tiny autoencoder path (Stage B) | done |
+| Mahalanobis baseline (Stage A) | done (active on device) |
+| Tiny autoencoder path (Stage B) | done (active on device, per-topic normalization; weights pending real-data retraining) |
 | Threshold / field calibration for deployment | ongoing |
+| S3 hardware measurements for paper | pending (currently testing on ESP32 + C6) |
 
 ---
 

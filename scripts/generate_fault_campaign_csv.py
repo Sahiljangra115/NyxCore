@@ -2,6 +2,9 @@
 """
 Generate a replayable multi-topic fault campaign CSV.
 
+The scenario timeline lives in scripts/fault_schedule.py (shared with the
+evaluator so ground truth cannot drift).
+
 Output columns:
   t_s,topic,rate_hz,jitter_ms,payload_var,gap_rate,true_level,scenario
 """
@@ -9,8 +12,9 @@ Output columns:
 import csv
 import random
 
+from fault_schedule import csv_scenario_for, csv_drift_progress, CSV_DURATION_S
+
 OUT = "scripts/fault_campaign.csv"
-DURATION_S = 180
 SEED = 7
 
 BASE = {
@@ -54,7 +58,7 @@ def inject(features, scenario, t_s):
         level = 1
     elif scenario == "drift":
         # slow progressive degradation over interval
-        progress = min(1.0, max(0.0, (t_s - 120) / 30.0))
+        progress = csv_drift_progress(t_s)
         f[0] *= (1.0 - 0.5 * progress)
         f[1] += 8.0 * progress
         f[2] += 200.0 * progress
@@ -63,38 +67,14 @@ def inject(features, scenario, t_s):
     return f, level
 
 
-def scenario_for(topic, t_s):
-    # clean startup
-    if t_s < 20:
-        return "clean"
-    # isolated anomalies
-    if 20 <= t_s < 40 and topic == "cmd_vel":
-        return "jitter_spike"
-    if 40 <= t_s < 60 and topic == "scan":
-        return "payload_burst"
-    if 60 <= t_s < 80 and topic == "odom":
-        return "gap_spike"
-    # cross-topic stress
-    if 80 <= t_s < 100:
-        return "rate_drop" if topic in ["cmd_vel", "scan"] else "clean"
-    if 100 <= t_s < 120:
-        return "rate_jump" if topic == "odom" else "clean"
-    # progressive drift
-    if 120 <= t_s < 150 and topic == "scan":
-        return "drift"
-    # silence window encoded by skipping rows in writer
-    if 150 <= t_s < 160 and topic == "scan":
-        return "silent"
-    return "clean"
-
-
 def main():
     random.seed(SEED)
     rows = []
 
-    for t_s in range(DURATION_S):
+    for t_s in range(CSV_DURATION_S):
         for topic in ["cmd_vel", "scan", "odom"]:
-            scenario = scenario_for(topic, t_s)
+            scenario = csv_scenario_for(topic, t_s)
+            # silence window encoded by skipping rows
             if scenario == "silent":
                 continue
 
