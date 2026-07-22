@@ -39,13 +39,17 @@ def main():
             if elapsed > args.trigger_at and not triggered:
                 print("\n\n>>> TRIGGERING LIFECYCLE TRANSITIONS <<<")
                 sys.stdout.flush()
-                # configure (id 1), then activate (id 3)
-                for transition_id in (1, 3):
-                    subprocess.run([
-                        'ros2', 'service', 'call', '/wraith/change_state',
-                        'lifecycle_msgs/srv/ChangeState', f'{{transition: {{id: {transition_id}}}}}'
-                    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                print(">>> TRANSITIONS SENT <<<\n\n")
+                try:
+                    # configure (id 1), then activate (id 3)
+                    for transition_id in (1, 3):
+                        subprocess.run([
+                            'ros2', 'service', 'call', '/wraith/change_state',
+                            'lifecycle_msgs/srv/ChangeState', f'{{transition: {{id: {transition_id}}}}}'
+                        ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    print(">>> TRANSITIONS SENT <<<\n\n")
+                except FileNotFoundError:
+                    print(">>> 'ros2' CLI not found; skipping lifecycle transitions "
+                          "(trigger them manually from a ROS 2 machine) <<<\n\n")
                 sys.stdout.flush()
                 triggered = True
 

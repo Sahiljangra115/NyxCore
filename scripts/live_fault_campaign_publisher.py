@@ -18,7 +18,12 @@ import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Float32MultiArray
 
+import wraith_common
 from fault_schedule import live_scenario_for, live_drift_progress
+
+# Healthy baselines from the model source of truth (model_params.json), so a
+# calibration update cannot leave this publisher emitting stale baselines.
+MODELS = wraith_common.load_models()
 
 
 class LiveFaultCampaignPublisher(Node):
@@ -33,11 +38,7 @@ class LiveFaultCampaignPublisher(Node):
         self.get_logger().info('Live fault campaign started (1Hz).')
 
     def base(self, topic):
-        if topic == 'cmd_vel':
-            return [20.0, 1.5, 0.0, 0.0]
-        if topic == 'scan':
-            return [10.0, 2.0, 0.0, 0.0]
-        return [50.0, 0.5, 0.0, 0.0]
+        return list(MODELS[topic]["mean"])
 
     def noisy(self, v, s):
         return v + random.gauss(0, s)

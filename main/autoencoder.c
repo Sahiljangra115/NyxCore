@@ -11,6 +11,9 @@ float autoencoder_score(const float features[4], const ae_norm_t *norm)
     // Normalize incoming features to [0, 1] with per-topic bounds.
     float input[4];
     for (int i = 0; i < 4; i++) {
+        // NaN slips through both clamp comparisons and would propagate a NaN
+        // score; return NaN explicitly so autoencoder_level() can escalate.
+        if (isnan(features[i])) return NAN;
         float val = (features[i] - norm->norm_min[i]) / norm->norm_range[i];
         if (val < 0.0f) val = 0.0f;
         if (val > 1.0f) val = 1.0f;
@@ -49,6 +52,8 @@ float autoencoder_score(const float features[4], const ae_norm_t *norm)
 // Maps reconstruction error to classification level: 0 = OK, 1 = WARN, 2 = ERROR
 int autoencoder_level(float score)
 {
+    // NaN fails every >= comparison; without this it would fall through to 0.
+    if (isnan(score)) return 2;
     if (score >= AE_ERROR_THRESHOLD) return 2;
     if (score >= AE_WARN_THRESHOLD) return 1;
     return 0;

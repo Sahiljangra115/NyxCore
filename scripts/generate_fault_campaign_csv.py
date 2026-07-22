@@ -10,18 +10,28 @@ Output columns:
 """
 
 import csv
+import math
 import random
+from pathlib import Path
 
+import wraith_common
 from fault_schedule import csv_scenario_for, csv_drift_progress, CSV_DURATION_S
 
-OUT = "scripts/fault_campaign.csv"
+OUT = Path(__file__).resolve().parent / "fault_campaign.csv"
 SEED = 7
 
-BASE = {
-    "cmd_vel": [20.0, 1.5, 0.0, 0.0],
-    "scan": [10.0, 2.0, 0.0, 0.0],
-    "odom": [50.0, 0.5, 0.0, 0.0],
-}
+TOPICS = ["cmd_vel", "scan", "odom"]
+MODELS = wraith_common.load_models()
+
+# Healthy baselines come from the model source of truth, so a calibration
+# update cannot leave this generator producing stale data.
+BASE = {t: MODELS[t]["mean"] for t in TOPICS}
+
+# Marginal std dev per feature from the inverse covariance diagonal.
+# ponytail: assumes near-diagonal inv_cov; use the full covariance if
+# calibration ever yields strong cross-correlations.
+SIGMA = {t: [1.0 / math.sqrt(MODELS[t]["inv_cov"][i][i]) for i in range(4)]
+         for t in TOPICS}
 
 NOISE = {
     "cmd_vel": [0.6, 0.2, 2.0, 0.01],
@@ -29,42 +39,63 @@ NOISE = {
     "odom": [0.9, 0.2, 2.0, 0.01],
 }
 
+# Fault magnitudes in sigma units, sized so each label sits inside its
+# Mahalanobis band (warn_threshold=3, error_threshold=5): WARN faults land
+# mid-band, ERROR faults land clearly past the error threshold. Previously
+# magnitudes were raw physical offsets (up to 50 sigma labeled WARN, or
+# 2.5 sigma labeled ERROR), so accuracy measured the label mismatch instead
+# of detector health.
+WARN_SIGMAS = [3.5, 4.5]
+ERROR_SIGMAS = [6.0, 8.0, 10.0]
+DRIFT_MAX_SIGMA = 8.0
+
 
 def noisy(v, s):
     return v + random.gauss(0, s)
 
 
-def inject(features, scenario, t_s):
+def level_for_sigma(model, magnitude):
+    if magnitude >= model["error_threshold"]:
+        return 2
+    if magnitude >= model["warn_threshold"]:
+        return 1
+    return 0
+
+
+def inject(topic, features, scenario, t_s):
     f = features[:]
-    level = 0
+    sig = SIGMA[topic]
 
     if scenario == "clean":
-        return f, level
+        return f, 0
 
     if scenario == "jitter_spike":
-        f[1] += random.choice([8.0, 12.0])
-        level = 1
+        m = random.choice(WARN_SIGMAS)
+        f[1] += m * sig[1]
     elif scenario == "payload_burst":
-        f[2] += random.choice([120.0, 250.0, 500.0])
-        level = 1
+        m = random.choice(WARN_SIGMAS)
+        f[2] += m * sig[2]
     elif scenario == "gap_spike":
-        f[3] += random.choice([0.25, 0.5, 0.8])
-        level = 2
+        m = random.choice(ERROR_SIGMAS)
+        f[3] += m * sig[3]
     elif scenario == "rate_drop":
-        f[0] *= random.choice([0.6, 0.5, 0.3])
-        level = 1
+        m = random.choice(WARN_SIGMAS)
+        f[0] -= m * sig[0]
     elif scenario == "rate_jump":
-        f[0] *= random.choice([1.5, 1.8, 2.2])
-        level = 1
+        m = random.choice(WARN_SIGMAS)
+        f[0] += m * sig[0]
     elif scenario == "drift":
-        # slow progressive degradation over interval
-        progress = csv_drift_progress(t_s)
-        f[0] *= (1.0 - 0.5 * progress)
-        f[1] += 8.0 * progress
-        f[2] += 200.0 * progress
-        f[3] += 0.25 * progress
-        level = 1 if progress < 0.7 else 2
-    return f, level
+        # Progressive degradation: total designed distance ramps from 0 to
+        # DRIFT_MAX_SIGMA, spread evenly across all four features (each gets
+        # m/2 sigma; sqrt(4 * (m/2)^2) = m). The label follows the designed
+        # distance through the same OK/WARN/ERROR bands the detector uses.
+        m = DRIFT_MAX_SIGMA * csv_drift_progress(t_s)
+        per_feature = m / 2.0
+        f[0] -= per_feature * sig[0]
+        f[1] += per_feature * sig[1]
+        f[2] += per_feature * sig[2]
+        f[3] += per_feature * sig[3]
+    return f, level_for_sigma(MODELS[topic], m)
 
 
 def main():
@@ -72,7 +103,7 @@ def main():
     rows = []
 
     for t_s in range(CSV_DURATION_S):
-        for topic in ["cmd_vel", "scan", "odom"]:
+        for topic in TOPICS:
             scenario = csv_scenario_for(topic, t_s)
             # silence window encoded by skipping rows
             if scenario == "silent":
@@ -81,7 +112,7 @@ def main():
             b = BASE[topic]
             n = NOISE[topic]
             f = [noisy(b[i], n[i]) for i in range(4)]
-            f, true_level = inject(f, scenario, t_s)
+            f, true_level = inject(topic, f, scenario, t_s)
 
             rows.append([
                 t_s,

@@ -51,6 +51,11 @@ static multi_monitor_t mm;
 static rcl_subscription_t subs[NUM_MONITORED_TOPICS];
 static std_msgs__msg__Float32MultiArray msg_buffers[NUM_MONITORED_TOPICS];
 static float sub_data_buffers[NUM_MONITORED_TOPICS][4];
+// layout.dim needs real backing storage: with capacity 0 / NULL data, a
+// publisher that fills in layout dimensions makes deserialization drop the
+// message or write through the NULL pointer.
+static std_msgs__msg__MultiArrayDimension sub_dim_buffers[NUM_MONITORED_TOPICS][1];
+static char sub_dim_label_buffers[NUM_MONITORED_TOPICS][8];
 static rcl_timer_t diag_timer;
 
 static volatile bool is_active = false;
@@ -75,7 +80,13 @@ static void feature_callback(const void * msgin, void * context)
 {
     if (!is_active) return;
     const std_msgs__msg__Float32MultiArray * msg = (const std_msgs__msg__Float32MultiArray *) msgin;
-    if (msg->data.size != 4) return;
+    if (msg->data.size != 4) {
+        // Malformed payload is an upstream defect, not silence: say so instead
+        // of letting the heartbeat timeout misreport it 3 s later.
+        ESP_LOGW(TAG, "Dropping malformed feature array (size=%u, expected 4)",
+                 (unsigned)msg->data.size);
+        return;
+    }
 
     int idx = (int)(intptr_t)context;
     monitored_topic_t *t = &mm.topics[idx];
@@ -246,14 +257,23 @@ void micro_ros_task(void *arg)
         msg_buffers[i].data.data = sub_data_buffers[i];
         msg_buffers[i].data.size = 0;
         msg_buffers[i].data.capacity = 4;
+        sub_dim_buffers[i][0].label.data = sub_dim_label_buffers[i];
+        sub_dim_buffers[i][0].label.size = 0;
+        sub_dim_buffers[i][0].label.capacity = sizeof(sub_dim_label_buffers[i]);
+        msg_buffers[i].layout.dim.data = sub_dim_buffers[i];
+        msg_buffers[i].layout.dim.size = 0;
+        msg_buffers[i].layout.dim.capacity = 1;
     }
 
     // --- Initialize Subscriptions ---
     const char *topic_names[NUM_MONITORED_TOPICS] = {
         "/wraith/features/cmd_vel", "/wraith/features/scan", "/wraith/features/odom"
     };
+    // Best Effort QoS: with Reliable, an agent drop fills the XRCE-DDS
+    // reliable stream with unacked messages and stalls the executor,
+    // defeating the self-recovery intent (D4).
     for (int i = 0; i < NUM_MONITORED_TOPICS; i++) {
-        RCCHECK(rclc_subscription_init_default(
+        RCCHECK(rclc_subscription_init_best_effort(
             &subs[i],
             &my_node,
             ROSIDL_GET_MSG_TYPE_SUPPORT(std_msgs, msg, Float32MultiArray),
@@ -262,7 +282,7 @@ void micro_ros_task(void *arg)
     }
 
     // --- Diagnostics Publisher Preallocation & Init ---
-    RCCHECK(rclc_publisher_init_default(
+    RCCHECK(rclc_publisher_init_best_effort(
         &diag_publisher,
         &my_node,
         ROSIDL_GET_MSG_TYPE_SUPPORT(diagnostic_msgs, msg, DiagnosticStatus),
@@ -313,12 +333,16 @@ void micro_ros_task(void *arg)
     rclc_executor_t executor;
     RCCHECK(rclc_executor_init(&executor, &support.context, 10, &allocator));
 
-    // Register lifecycle services with the executor
-    rclc_lifecycle_service_context_t service_context;
-    service_context.lifecycle_node = &lifecycle_node;
-    RCCHECK(rclc_lifecycle_init_get_state_server(&service_context, &executor));
-    RCCHECK(rclc_lifecycle_init_get_available_states_server(&service_context, &executor));
-    RCCHECK(rclc_lifecycle_init_change_state_server(&service_context, &executor));
+    // Register lifecycle services with the executor. Each server stores its
+    // request/response objects in its context; sharing one context across the
+    // three servers makes them clobber each other's buffers.
+    static rclc_lifecycle_service_context_t service_contexts[3];
+    for (int i = 0; i < 3; i++) {
+        service_contexts[i].lifecycle_node = &lifecycle_node;
+    }
+    RCCHECK(rclc_lifecycle_init_get_state_server(&service_contexts[0], &executor));
+    RCCHECK(rclc_lifecycle_init_get_available_states_server(&service_contexts[1], &executor));
+    RCCHECK(rclc_lifecycle_init_change_state_server(&service_contexts[2], &executor));
 
     // Register lifecycle callbacks
     RCCHECK(rclc_lifecycle_register_on_configure(&lifecycle_node, &on_configure));

@@ -6,6 +6,12 @@ import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Float32MultiArray
 
+import wraith_common
+
+# Healthy baselines from the model source of truth (model_params.json), so a
+# calibration update cannot leave this publisher emitting stale baselines.
+MODELS = wraith_common.load_models()
+
 class MultiTopicTelemetryPublisher(Node):
     def __init__(self, anomaly_topic, silent_topic):
         super().__init__('mock_telemetry_publisher')
@@ -33,7 +39,7 @@ class MultiTopicTelemetryPublisher(Node):
             if self.anomaly_topic == 'cmd_vel':
                 msg.data = [5.0, 85.4, 2048.0, 0.75]  # Anomalous
             else:
-                msg.data = [20.0, 1.5, 0.0, 0.0]     # Healthy
+                msg.data = list(MODELS['cmd_vel']["mean"])  # Healthy
             self.pub_cmd_vel.publish(msg)
             self.get_logger().info(f"Published /cmd_vel features: {msg.data}")
 
@@ -43,7 +49,7 @@ class MultiTopicTelemetryPublisher(Node):
             if self.anomaly_topic == 'scan':
                 msg.data = [2.0, 120.0, 500.0, 0.50]  # Anomalous
             else:
-                msg.data = [10.0, 2.0, 0.0, 0.0]     # Healthy
+                msg.data = list(MODELS['scan']["mean"])  # Healthy
             self.pub_scan.publish(msg)
             self.get_logger().info(f"Published /scan features:    {msg.data}")
 
@@ -53,7 +59,7 @@ class MultiTopicTelemetryPublisher(Node):
             if self.anomaly_topic == 'odom':
                 msg.data = [12.0, 65.0, 1500.0, 0.60] # Anomalous
             else:
-                msg.data = [50.0, 0.5, 0.0, 0.0]     # Healthy
+                msg.data = list(MODELS['odom']["mean"])  # Healthy
             self.pub_odom.publish(msg)
             self.get_logger().info(f"Published /odom features:    {msg.data}")
 

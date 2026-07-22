@@ -13,6 +13,8 @@ import math
 import re
 from pathlib import Path
 
+import numpy as np
+
 SCRIPTS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPTS_DIR.parent
 MODEL_JSON_PATH = SCRIPTS_DIR / "model_params.json"
@@ -110,25 +112,29 @@ def load_ae_params(path=AE_HEADER_PATH):
         "enc_bias": block("enc_bias"),
         "dec_weights": [flat_dec[i * 3:(i + 1) * 3] for i in range(4)],
         "dec_bias": block("dec_bias"),
-        "warn_threshold": float(_FLOATS_RE.search(
-            re.search(r"AE_WARN_THRESHOLD\s*=\s*([-\d.]+)f", text).group(1)).group(0)),
-        "error_threshold": float(_FLOATS_RE.search(
-            re.search(r"AE_ERROR_THRESHOLD\s*=\s*([-\d.]+)f", text).group(1)).group(0)),
+        # float32-rounded so threshold comparisons match the firmware exactly
+        "warn_threshold": float(np.float32(_FLOATS_RE.search(
+            re.search(r"AE_WARN_THRESHOLD\s*=\s*([-\d.]+)f", text).group(1)).group(0))),
+        "error_threshold": float(np.float32(_FLOATS_RE.search(
+            re.search(r"AE_ERROR_THRESHOLD\s*=\s*([-\d.]+)f", text).group(1)).group(0))),
     }
 
 
 def ae_score(model, x, ae):
-    """Mirror of autoencoder_score() in main/autoencoder.c."""
+    """Mirror of autoencoder_score() in main/autoencoder.c.
+
+    Computed in float32 like the firmware (tanhf etc.), so samples near the
+    thresholds classify identically on-device and offline.
+    """
     inp = ae_normalize(model, x)
-    hidden = [
-        math.tanh(ae["enc_bias"][i] + sum(ae["enc_weights"][i][j] * inp[j] for j in range(4)))
-        for i in range(3)
-    ]
-    out = [
-        ae["dec_bias"][i] + sum(ae["dec_weights"][i][j] * hidden[j] for j in range(3))
-        for i in range(4)
-    ]
-    return sum((inp[i] - out[i]) ** 2 for i in range(4))
+    enc_w = np.asarray(ae["enc_weights"], dtype=np.float32)
+    enc_b = np.asarray(ae["enc_bias"], dtype=np.float32)
+    dec_w = np.asarray(ae["dec_weights"], dtype=np.float32)
+    dec_b = np.asarray(ae["dec_bias"], dtype=np.float32)
+    hidden = np.tanh(enc_w @ inp + enc_b)
+    out = dec_w @ hidden + dec_b
+    diff = inp - out
+    return float(np.dot(diff, diff))
 
 
 def ae_level(score, ae):
@@ -158,13 +164,11 @@ def ae_norm_for(model):
 
 
 def ae_normalize(model, x):
-    """Mirror of the firmware's per-topic normalization + clamp."""
+    """Mirror of the firmware's per-topic normalization + clamp (float32)."""
     norm = ae_norm_for(model)
-    out = []
-    for i in range(4):
-        v = (x[i] - norm["norm_min"][i]) / norm["norm_range"][i]
-        out.append(min(1.0, max(0.0, v)))
-    return out
+    v = ((np.asarray(x, dtype=np.float32) - np.asarray(norm["norm_min"], dtype=np.float32))
+         / np.asarray(norm["norm_range"], dtype=np.float32))
+    return np.clip(v, np.float32(0.0), np.float32(1.0))
 
 
 def write_model_header(models, path=MODEL_HEADER_PATH):

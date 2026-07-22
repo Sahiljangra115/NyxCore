@@ -134,11 +134,13 @@ def main():
     warn_threshold = float(np.percentile(errors, 95))
     error_threshold = float(np.percentile(errors, 99))
 
-    # Safeguard thresholds if they are extremely close to zero
+    # Safeguard thresholds if they are extremely close to zero, then keep the
+    # tiers strictly separated (flooring warn alone can collapse warn == error).
     if warn_threshold < 0.005:
         warn_threshold = 0.01
     if error_threshold < 0.01:
         error_threshold = 0.03
+    error_threshold = max(error_threshold, warn_threshold + 0.01)
 
     print(f"\nModel Thresholds (from validation split):")
     print(f"  WARN:  {warn_threshold:.6f}")

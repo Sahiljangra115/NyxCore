@@ -13,7 +13,9 @@ were kept in sync by comments; a calibration change updating one but not the
 other would silently corrupt the ground truth.
 """
 
-HEARTBEAT_TIMEOUT_S = 3
+# Single Python-side definition (wraith_common mirrors firmware's
+# HEARTBEAT_TIMEOUT_US in multi_monitor.h); do not redefine locally.
+from wraith_common import HEARTBEAT_TIMEOUT_S
 
 # ---------------------------------------------------------------------------
 # LIVE campaign (140 s demo against real hardware)

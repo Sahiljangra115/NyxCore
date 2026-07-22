@@ -9,6 +9,7 @@ scripts/fault_schedule.py (same definitions the generator uses).
 
 import csv
 from collections import defaultdict
+from pathlib import Path
 
 import wraith_common
 from wraith_common import HEARTBEAT_TIMEOUT_S
@@ -19,7 +20,7 @@ from fault_schedule import (
     CSV_SILENCE_DETECTABLE_FROM,
 )
 
-CSV_PATH = "scripts/fault_campaign.csv"
+CSV_PATH = Path(__file__).resolve().parent / "fault_campaign.csv"
 
 MODELS = wraith_common.load_models()
 AE = wraith_common.load_ae_params()
@@ -47,6 +48,7 @@ def main():
     topics = ["cmd_vel", "scan", "odom"]
     last_msg_t = {t: None for t in topics}
     last_level = {t: 0 for t in topics}
+    last_known_gt = {t: 0 for t in topics}
     monitor_start_t = 0
 
     # per-topic metrics
@@ -73,30 +75,34 @@ def main():
         agg_gt = 0
 
         for topic in topics:
+            timed_out = False
             if last_msg_t[topic] is not None:
                 elapsed = t - last_msg_t[topic]
-                if elapsed > HEARTBEAT_TIMEOUT_S:
-                    topic_pred = 2
-                else:
-                    topic_pred = last_level[topic]
+                timed_out = elapsed > HEARTBEAT_TIMEOUT_S
+                topic_pred = 2 if timed_out else last_level[topic]
             else:
                 waited = t - monitor_start_t
-                topic_pred = 2 if waited > HEARTBEAT_TIMEOUT_S else 0
+                timed_out = waited > HEARTBEAT_TIMEOUT_S
+                topic_pred = 2 if timed_out else 0
 
-            # aggregate GT from available rows; silence GT is critical once
-            # the heartbeat timeout could have elapsed
+            # Aggregate GT from available rows. During a row gap the correct
+            # detector behavior is to hold its last level until the heartbeat
+            # timeout, so ground truth holds the last known level too instead
+            # of snapping to 0 and punishing correct hold-last behavior; once
+            # the silence window is detectable, silence GT is critical.
             if topic in gt_by_t_topic[t]:
                 topic_gt = gt_by_t_topic[t][topic]
+                last_known_gt[topic] = topic_gt
             else:
                 in_silence = (topic == CSV_SILENCE_TOPIC
                               and CSV_SILENCE_START <= t < CSV_SILENCE_END
                               and t >= CSV_SILENCE_DETECTABLE_FROM)
-                topic_gt = 2 if in_silence else 0
+                topic_gt = 2 if in_silence else last_known_gt[topic]
 
             agg_pred = max(agg_pred, topic_pred)
             agg_gt = max(agg_gt, topic_gt)
 
-            if topic == CSV_SILENCE_TOPIC and topic_pred == 2 and topic_gt == 2:
+            if topic == CSV_SILENCE_TOPIC and timed_out and topic_gt == 2:
                 silence_events.append(t)
 
         agg_total += 1
