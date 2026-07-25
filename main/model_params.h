@@ -23,8 +23,8 @@ static const mahalanobis_model_t cmd_vel_model = {
 };
 
 static const ae_norm_t cmd_vel_ae_norm = {
-    .norm_min = {0.000000f, 0.000000f, 0.000000f, 0.000000f},
-    .norm_range = {40.000000f, 20.000000f, 1000.000000f, 1.000000f},
+    .norm_min = {14.000000f, -10.500000f, -60.000000f, -0.600000f},
+    .norm_range = {12.000000f, 24.000000f, 120.000000f, 1.200000f},
 };
 
 static const mahalanobis_model_t scan_model = {
@@ -40,8 +40,8 @@ static const mahalanobis_model_t scan_model = {
 };
 
 static const ae_norm_t scan_ae_norm = {
-    .norm_min = {0.000000f, 0.000000f, 0.000000f, 0.000000f},
-    .norm_range = {20.000000f, 20.000000f, 1000.000000f, 1.000000f},
+    .norm_min = {4.000000f, -10.000000f, -60.000000f, -0.600000f},
+    .norm_range = {12.000000f, 24.000000f, 120.000000f, 1.200000f},
 };
 
 static const mahalanobis_model_t odom_model = {
@@ -57,8 +57,8 @@ static const mahalanobis_model_t odom_model = {
 };
 
 static const ae_norm_t odom_ae_norm = {
-    .norm_min = {0.000000f, 0.000000f, 0.000000f, 0.000000f},
-    .norm_range = {100.000000f, 20.000000f, 1000.000000f, 1.000000f},
+    .norm_min = {44.000000f, -11.500000f, -60.000000f, -0.600000f},
+    .norm_range = {12.000000f, 24.000000f, 120.000000f, 1.200000f},
 };
 
 #endif // MODEL_PARAMS_H

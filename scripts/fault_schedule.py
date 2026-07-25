@@ -75,6 +75,35 @@ def live_expected_level(topic, t_s):
 
 
 # ---------------------------------------------------------------------------
+# Campaign design bands.
+#
+# These are the severities the CAMPAIGN declares, in sigma units, and they are
+# deliberately NOT read from model_params.json. Ground truth must be a
+# property of the experiment, not of the detector: if a label is computed
+# against the model's live warn/error thresholds, then recalibrating the
+# detector silently rewrites the answer key and the measured accuracy stops
+# meaning anything. That is what generate_fault_campaign_csv.py used to do.
+#
+# They happen to equal today's Stage A thresholds (3.0 / 5.0) because the
+# campaign was designed around them. Changing model_params.json must NOT
+# change these. Changing these means you have designed a new campaign, and
+# every previously reported number refers to the old one.
+# ---------------------------------------------------------------------------
+
+CAMPAIGN_WARN_SIGMA = 3.0
+CAMPAIGN_ERROR_SIGMA = 5.0
+
+
+def campaign_level_for_sigma(magnitude):
+    """Declared severity of an injected fault of the given size, in sigmas."""
+    if magnitude >= CAMPAIGN_ERROR_SIGMA:
+        return 2
+    if magnitude >= CAMPAIGN_WARN_SIGMA:
+        return 1
+    return 0
+
+
+# ---------------------------------------------------------------------------
 # CSV campaign (180 s replay file)
 # ---------------------------------------------------------------------------
 
@@ -85,8 +114,12 @@ CSV_SILENCE_TOPIC = "scan"
 CSV_SILENCE_START = 150
 CSV_SILENCE_END = 160
 # First second at which a correctly-working detector can flag the CSV
-# silence window (heartbeat timeout must elapse first).
-CSV_SILENCE_DETECTABLE_FROM = CSV_SILENCE_START + HEARTBEAT_TIMEOUT_S + 1
+# silence window. The generator SKIPS rows from CSV_SILENCE_START onward, so
+# the last scan row sits at CSV_SILENCE_START - 1, and the strictly-greater
+# heartbeat test fires HEARTBEAT_TIMEOUT_S + 1 seconds after that. The old
+# "+ 1" from CSV_SILENCE_START was one second late; it went unnoticed because
+# the preceding drift window already holds ground truth at level 2.
+CSV_SILENCE_DETECTABLE_FROM = CSV_SILENCE_START + HEARTBEAT_TIMEOUT_S
 
 
 def csv_scenario_for(topic, t_s):
@@ -114,6 +147,20 @@ def csv_drift_progress(t_s):
 
 
 if __name__ == "__main__":
+    from pathlib import Path
+
+    # Campaign bands are design constants, independent of any detector.
+    assert campaign_level_for_sigma(2.9) == 0
+    assert campaign_level_for_sigma(3.0) == 1
+    assert campaign_level_for_sigma(4.9) == 1
+    assert campaign_level_for_sigma(5.0) == 2
+    # Regression guard for the circularity that was fixed on 2026-07-25: the
+    # generator must never label a row by comparing against the model's live
+    # thresholds, or recalibrating the detector rewrites ground truth.
+    _gen = (Path(__file__).resolve().parent / "generate_fault_campaign_csv.py").read_text()
+    assert "warn_threshold" not in _gen and "error_threshold" not in _gen, \
+        "generate_fault_campaign_csv.py must label via CAMPAIGN_*_SIGMA, not model thresholds"
+
     # Self-check: schedules stay internally consistent.
     assert live_expected_level("scan", 10) == 0
     assert live_expected_level("cmd_vel", 25) == 1
@@ -123,5 +170,6 @@ if __name__ == "__main__":
     assert live_expected_level("scan", 135) == 2          # silent
     assert csv_scenario_for("scan", 155) == "silent"
     assert csv_scenario_for("odom", 155) == "clean"
-    assert CSV_SILENCE_DETECTABLE_FROM == 154
+    # last scan row t=149, timeout 3 s, strictly-greater -> first flag at 153
+    assert CSV_SILENCE_DETECTABLE_FROM == 153
     print("fault_schedule self-check OK")

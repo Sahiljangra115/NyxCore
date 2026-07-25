@@ -1,0 +1,18 @@
+diff --git a/components/micro_ros_espidf_component/micro_ros_src/src/rmw_microxrcedds/rmw_microxrcedds_c/src/rmw_wait.c b/components/micro_ros_espidf_component/micro_ros_src/src/rmw_microxrcedds/rmw_microxrcedds_c/src/rmw_wait.c
+index e70c9d1..36d19a9 100644
+--- a/components/micro_ros_espidf_component/micro_ros_src/src/rmw_microxrcedds/rmw_microxrcedds_c/src/rmw_wait.c
++++ b/components/micro_ros_espidf_component/micro_ros_src/src/rmw_microxrcedds/rmw_microxrcedds_c/src/rmw_wait.c
+@@ -97,9 +97,12 @@ rmw_wait(
+ 
+   // There is no context that contais any of the wait set entities. Nothing to wait here.
+   if (available_contexts != 0) {
++    // NyxCore patch: integer-only division. The float cast crashes RISC-V
++    // targets (ESP32-C3/C6) with an illegal-instruction Guru Meditation when
++    // the FPU is inactive in this execution context. See README Section 8.
+     int32_t per_session_timeout =
+       (timeout.i32 == UXR_TIMEOUT_INF) ? UXR_TIMEOUT_INF :
+-      (int32_t)((float)timeout.i32 / (float)available_contexts);
++      (timeout.i32 / (int32_t)available_contexts);
+ 
+     item = session_memory.allocateditems;
+     while (item != NULL) {

@@ -1,10 +1,29 @@
 #!/usr/bin/env python3
 """
 Replay evaluator for fault_campaign.csv.
-Mirrors Wraith logic (Mahalanobis + heartbeat silence aggregation).
+Mirrors Wraith logic: per-topic level = max(Mahalanobis, autoencoder), then
+worst-case aggregation with heartbeat silence, same as multi_monitor_compute.
 
 Models come from scripts/model_params.json; the silence window comes from
 scripts/fault_schedule.py (same definitions the generator uses).
+
+CAVEAT (do not cite these numbers as detector accuracy):
+generate_fault_campaign_csv.py derives every `true_level` label by comparing
+the injected fault magnitude, in sigma units, against Stage A's own
+warn/error thresholds. Ground truth is therefore a function of the detector
+being measured. Consequences:
+
+- Per-topic accuracy for Stage A is close to tautological. It measures
+  whether added noise pushed a sample across a band edge, nothing more.
+- Stage B is penalised by construction. Every second where the autoencoder
+  escalates and Mahalanobis does not is scored as an error, even when the
+  autoencoder is right, because the label only knows about Stage A.
+- The aggregate figure is best read as a Stage-A vs Stage-A+B disagreement
+  rate, not as detection performance.
+
+An honest evaluation needs labels fixed by the injection design (which fault
+was applied, and how severe it was declared to be) independently of any
+threshold the detector uses. That is open work; see PLAN.md.
 """
 
 import csv
@@ -75,15 +94,10 @@ def main():
         agg_gt = 0
 
         for topic in topics:
-            timed_out = False
-            if last_msg_t[topic] is not None:
-                elapsed = t - last_msg_t[topic]
-                timed_out = elapsed > HEARTBEAT_TIMEOUT_S
-                topic_pred = 2 if timed_out else last_level[topic]
-            else:
-                waited = t - monitor_start_t
-                timed_out = waited > HEARTBEAT_TIMEOUT_S
-                topic_pred = 2 if timed_out else 0
+            topic_pred, timed_out = wraith_common.silence_level(
+                last_msg_t[topic], t, monitor_start_t,
+                last_level[topic] if last_msg_t[topic] is not None else 0,
+                HEARTBEAT_TIMEOUT_S)
 
             # Aggregate GT from available rows. During a row gap the correct
             # detector behavior is to hold its last level until the heartbeat
@@ -109,6 +123,9 @@ def main():
         agg_ok += int(agg_pred == agg_gt)
 
     print("=== Replay Evaluation (fault_campaign.csv) ===")
+    print("NOT detector accuracy: ground-truth labels are derived from Stage A's own")
+    print("thresholds, so this measures label agreement, not detection quality.")
+    print("See the module docstring before quoting any figure below.\n")
     for topic in topics:
         mat = cm[topic]
         n = sum(sum(r) for r in mat)
@@ -116,7 +133,7 @@ def main():
         acc = (correct / n * 100.0) if n else 0.0
         print(f"{topic:7s} exact 3-class acc: {acc:5.2f}% | CM={mat}")
 
-    print(f"Aggregate timeline accuracy: {agg_ok}/{agg_total} = {agg_ok/agg_total*100.0:.2f}%")
+    print(f"Aggregate timeline label agreement: {agg_ok}/{agg_total} = {agg_ok/agg_total*100.0:.2f}%")
     if silence_events:
         print(f"Detected sustained scan silence at seconds: {silence_events[:10]}{'...' if len(silence_events)>10 else ''}")
 

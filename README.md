@@ -37,7 +37,9 @@
 
 Health supervision in ROS 2 robotic stacks is predominantly binary: a node is reported as *alive* or *dead*. This model is blind to the degradation regime that precedes most hard failures, where a node is alive but behaviorally unhealthy, publishing at a drifting rate, with growing inter-message jitter, unstable payload sizes, or silent message loss. These degraded states do not crash the system; they silently corrupt its model of reality until a physical fault occurs.
 
-**Wraith** is a compact embedded watchdog that runs as an *independent* micro-ROS lifecycle node on an ESP32-S3 microcontroller. It observes the *behavioral metadata* of Micro XRCE-DDS topic streams (publish rate, jitter, payload variance, and sequence-gap rate) rather than message content, and infers middleware health in real time. Detection runs entirely on the MCU with no host dependency, and the device publishes a continuous anomaly score to `/diagnostics`. Because the watchdog sits outside the host system with its own clock, power, and scheduler, it is structurally resistant to the same conditions that degrade the middleware it monitors.
+**Wraith** is a compact embedded watchdog that runs as a micro-ROS lifecycle node on an ESP32-S3 microcontroller. It scores the *behavioral metadata* of Micro XRCE-DDS topic streams (publish rate, jitter, payload variance, and sequence-gap rate) rather than message content, and infers middleware health in real time. Anomaly **scoring** runs entirely on the MCU with no host-side inference, and the device publishes a continuous anomaly score to `/diagnostics`.
+
+> **Scope of the independence claim (read this before citing it).** In the current implementation, feature *extraction* is host-side: a ROS 2 node computes the 4-D vectors and publishes them on `/wraith/features/*`, which the MCU subscribes to. The MCU is an independent *scorer*, not yet an independent *observer*. Its own clock, power, and scheduler do make it survive host CPU starvation or a kernel panic, but in that case what it observes is the resulting silence, via the heartbeat watchdog, rather than a degradation signature. Moving feature extraction onto the device (sniffing the XRCE-DDS session directly) is the open work that would make the full independence claim true. Do not state "no host dependency" without this qualification.
 
 **Core thesis:** ROS 2 middleware degradation is detectable from its own behavioral signatures *before* it manifests as a hard failure, and that detection is feasible within a sub-8 KB model footprint on a microcontroller-class device.
 
@@ -68,8 +70,8 @@ A per-signal z-score watches each feature in isolation. A learned model captures
 1. **Behavioral telemetry as an anomaly-input domain.** We formalize a 4-dimensional per-topic feature vector (rate, jitter, payload variance, gap rate) derived from XRCE-DDS stream metadata, requiring no access to message content.
 2. **Dual on-device scoring path.** A deterministic Mahalanobis-distance baseline for explainable, low-overhead detection, plus an offline-trained tiny autoencoder with hand-written C inference for learned scoring. Both run per message on the MCU; per-topic scores from both stages are published in `/diagnostics` key-values, so the Stage A vs Stage B ablation falls out of the logs.
 3. **Lifecycle-managed deployment.** The detector is a micro-ROS managed node (`configure → activate → deactivate → cleanup`), allowing remote start/stop/reconfigure over the network without reflashing.
-4. **Multi-topic aggregation with a silence watchdog.** Per-topic scores are aggregated with worst-case diagnostic leveling, and a silence timeout escalates an unresponsive topic to a warning state.
-5. **Reproducible fault-injection evaluation.** A scripted fault campaign induces controlled degradation and measures detector response, included in this repository for reproducibility.
+4. **Multi-topic aggregation with a silence watchdog.** Per-topic scores are aggregated with worst-case diagnostic leveling, and a 3 s silence timeout escalates an unresponsive topic straight to `ERROR` (`critical`), overriding its last score.
+5. **Reproducible fault-injection harness.** A scripted, seeded fault campaign induces controlled degradation and replays it against the detector. See the honesty note in Section 6 on what its numbers currently do and do not measure.
 
 ---
 
@@ -141,7 +143,9 @@ Computed over a rolling window (~1 s):
 | 3 | Payload variance | `payload_var` | bytes² | variance of serialized message sizes |
 | 4 | Sequence gap rate | `gap_rate` | fraction [0,1] | fraction of missing sequence numbers (0 = no drops) |
 
-Features are normalized against bounds established during a calibration pass before inference.
+Features are computed **host-side** over a rolling window and published on `/wraith/features/<topic>` as a `std_msgs/Float32MultiArray` of exactly 4 elements; the device subscribes and scores. They are normalized on-device against per-topic bounds compiled into the firmware.
+
+> **Calibration status.** `compute_mahalanobis.py` and `train_autoencoder.py` both consume an ESP32 serial calibration log, parsed by `wraith_common.parse_serial_log()`, which expects lines of the form `wraith: Rate: … | Jitter: … | Var: … | Gap: …`. **The firmware does not currently emit those lines**, so the calibration path has no live input and every constant in `model_params.json` / `ae_params.h` is a hand-set synthetic placeholder. Either the firmware must log the received feature vectors in that format, or the calibration scripts must be pointed at recorded bags. Until then, no constant in this repository is derived from measured traffic.
 
 ### 5.2 Anomaly scoring
 
@@ -149,9 +153,9 @@ Features are normalized against bounds established during a calibration pass bef
 Mean vector and inverse covariance are computed offline from healthy traffic and compiled into the firmware as constants (`main/model_params.h`, generated from `scripts/model_params.json`). On-device scoring is a single matrix multiply yielding a scalar distance. No on-device training, fully deterministic, easy to debug, sub-1 KB footprint. Current constants are synthetic placeholders with a diagonal covariance; real off-diagonal covariance lands with field calibration.
 
 **Stage B: Tiny autoencoder (learned).**
-A 4 → 3 → 4 autoencoder with tanh activations and float32 weights (~100 parameters, < 512 B). Trained offline on collected healthy traffic, compiled into the firmware as constants (`main/ae_params.h`). Reconstruction error is the anomaly score. The forward pass is implemented manually in C; no inference framework is required at this scale. Weights are shared across topics; each topic normalizes its features into a common [0,1] space with per-topic bounds (rate range = 2× healthy baseline, so healthy traffic sits at 0.5 regardless of a topic's Hz). Both stages run on-device per message, and both scores are published per topic in `/diagnostics` key-values, giving the built-in A/B ablation for free. **Caveat:** current weights are trained on synthetic mock traffic; real-data retraining is the open calibration task.
+A 4 → 3 → 4 autoencoder, `tanh` on the bottleneck and a linear decoder, float32 weights: **31 parameters, 124 B** (12 + 3 encoder, 12 + 4 decoder). Compiled into the firmware as constants (`main/ae_params.h`). Weights are float32 throughout; **nothing here is quantized**. Reconstruction error is the anomaly score. The forward pass is implemented manually in C; no inference framework is required at this scale. Weights are shared across topics; each topic normalizes its features into a common [0,1] space by standardizing every feature against that topic's own mean and sigma (healthy → 0.5, ±6σ → [0,1]). All three topics therefore present an identical healthy point to the shared model, which is the property that makes one set of weights valid across topics: measured healthy reconstruction error is the same 3.72e-05 for `cmd_vel`, `scan` and `odom`. Both stages run on-device per message, and both scores are published per topic in `/diagnostics` key-values, giving the built-in A/B ablation for free. **Caveat:** current weights are a synthetic placeholder drawn from the model's own distribution (the header records this in a `PROVENANCE` line); real-data retraining is the open calibration task.
 
-Stage A validates the end-to-end pipeline; Stage B upgrades scoring quality once real traffic data is available. Total model footprint stays under 8 KB.
+Stage A validates the end-to-end pipeline; Stage B upgrades scoring quality once real traffic data is available. Total compiled model footprint is ~400 B (three Stage A models at 88 B each, plus the 124 B autoencoder), comfortably inside the sub-8 KB budget in the thesis.
 
 ### 5.3 Lifecycle state machine
 
@@ -170,7 +174,7 @@ Inactive
 
 ### 5.4 Diagnostic output
 
-Wraith publishes `diagnostic_msgs/msg/DiagnosticStatus` on `/diagnostics` at ~1 Hz. The aggregate level is the worst per-topic level, with silence timeouts escalating to a warning.
+Wraith publishes `diagnostic_msgs/msg/DiagnosticStatus` on `/diagnostics` at ~1 Hz. The aggregate level is the worst per-topic level across both stages. A topic silent for more than 3 s is forced to `ERROR`, and its published scores are replaced by the sentinel `999.0` so a stale score cannot read as healthy.
 
 | Level | Message |
 |---|---|
@@ -192,12 +196,19 @@ Reproducible evaluation lives in [`scripts/`](scripts/):
 | `generate_fault_campaign_csv.py` | Builds the structured fault schedule (`fault_campaign.csv`) |
 | `live_fault_campaign_publisher.py` | Replays the campaign as live ROS 2 traffic |
 | `analyze_rosbag_live.py` | Live analysis of recorded traffic |
-| `compute_mahalanobis.py` | Computes mean + inverse covariance for Stage A |
-| `train_autoencoder.py` | Trains and quantizes the Stage B autoencoder |
-| `evaluate_detector.py` | Scores detector output against ground truth |
-| `evaluate_fault_campaign.py` | Aggregates campaign-level detection metrics |
+| `compute_mahalanobis.py` | Computes mean + inverse covariance for Stage A (needs a calibration log; see Section 5.1) |
+| `train_autoencoder.py` | Trains the Stage B autoencoder in PyTorch and writes `ae_params.h` (float32, no quantization) |
+| `evaluate_detector.py` | Synthetic self-test of the scoring code, both stages (not an evaluation) |
+| `evaluate_fault_campaign.py` | Replays `fault_campaign.csv` and reports label agreement |
 
-The campaign injects controlled degradation (rate reduction, induced jitter, message drops, silent topics) and measures whether the on-device score crosses the WARN threshold within the response window. Intended success criterion: degradation detected within ~2–3 s of onset, with no crash and no error thrown.
+The campaign injects controlled degradation (rate reduction, induced jitter, message drops, silent topics) and replays it against the detector. Intended success criterion: degradation detected within ~2–3 s of onset, with no crash and no error thrown.
+
+> **What the current numbers do and do not mean.** Both evaluation scripts print a caveat before their results, and it is not boilerplate:
+>
+> - `evaluate_detector.py` generates its samples from the same means the detector uses, with fault sizes chosen relative to the detector's own thresholds. It is a regression check on the arithmetic. Its ~99.6% figure is for **Stage A alone**; the dual-stage path the firmware actually runs scores ~94.5% on the same samples, the difference being the placeholder autoencoder escalating WARN cases to ERROR. Both arms are printed so the gap stays visible.
+> - `evaluate_fault_campaign.py` scores against `true_level` labels that `generate_fault_campaign_csv.py` derives by comparing the injected magnitude against Stage A's warn/error thresholds. Ground truth is a function of the detector, so its aggregate figure is a Stage-A vs Stage-A+B disagreement rate, not detection performance.
+>
+> **No number in this repository is a defensible detector-accuracy result yet.** That requires labels fixed by the injection design rather than by detector thresholds, and traffic that is not generated from the model's own means. Both are open work.
 
 ---
 
@@ -247,7 +258,17 @@ int32_t per_session_timeout = (int32_t)((float)timeout.i32 / (float)available_co
 int32_t per_session_timeout = timeout.i32 / (int32_t)available_contexts;
 ```
 
-Because the ESP32-C6 is one of our active test boards, the integer-only fix is **already applied** to the vendored source at `components/micro_ros_espidf_component/micro_ros_src/src/rmw_microxrcedds/rmw_microxrcedds_c/src/rmw_wait.c`. It takes effect when `libmicroros` is rebuilt for a target (any `idf.py set-target` switch forces that). Xtensa targets (ESP32, ESP32-S3) are unaffected either way; the fix is semantically identical there.
+The fix ships as a tracked patch file, `patches/0001-rmw_wait-riscv-integer-division.patch`, because the file it modifies cannot be committed directly: `micro_ros_src/` is gitignored by the `micro_ros_espidf_component` submodule and downloaded during the first build, so an in-place edit does not survive a fresh clone or an `idf.py fullclean`.
+
+**If you are flashing a RISC-V target, apply it after the first build:**
+
+```bash
+idf.py build            # fetches micro_ros_src/
+./patches/apply.sh      # idempotent; prints "applied" or "already"
+idf.py build            # rebuild with the patch in libmicroros
+```
+
+Xtensa targets (ESP32, ESP32-S3) are unaffected either way; the fix is semantically identical there, so applying it unconditionally is harmless.
 
 ---
 
@@ -306,11 +327,44 @@ ros2 topic echo /diagnostics
 
 ## 11. Reproducing the Results
 
-1. Build and flash the firmware (Section 9.1), or run the host-side pipeline standalone.
-2. Compute the Stage A statistics: `python3 scripts/compute_mahalanobis.py`.
-3. (Optional) Train Stage B: `python3 scripts/train_autoencoder.py`.
-4. Run the fault campaign: `python3 scripts/live_fault_campaign_publisher.py`.
-5. Score the run: `python3 scripts/evaluate_fault_campaign.py`.
+The host-side pipeline runs standalone; no board is needed for steps 1 and 2.
+
+**Offline replay campaign (no hardware):**
+
+```bash
+python3 scripts/generate_fault_campaign_csv.py   # writes scripts/fault_campaign.csv (seeded)
+python3 scripts/evaluate_fault_campaign.py       # replays it, prints per-topic + aggregate
+python3 scripts/evaluate_detector.py             # synthetic self-test, both stages
+```
+
+**Live campaign against a board:**
+
+```bash
+# terminal 1: agent, then flash and activate the node (Sections 9.1-9.2)
+# terminal 2: record
+ros2 bag record -o scripts/bags/live_fault_test \
+  /wraith/features/cmd_vel /wraith/features/scan /wraith/features/odom /diagnostics
+# terminal 3: drive the 140 s campaign
+python3 scripts/live_fault_campaign_publisher.py
+# afterwards, grade the recorded bag
+python3 scripts/analyze_rosbag_live.py
+```
+
+`evaluate_fault_campaign.py` scores the CSV campaign only. The live campaign is a different 140 s timeline and is graded by `analyze_rosbag_live.py`.
+
+**Recalibrating the models** (both scripts require a positional calibration log and `--topic`, and see the calibration-status note in Section 5.1 before relying on the result):
+
+```bash
+python3 scripts/compute_mahalanobis.py <serial_log> --topic cmd_vel   # regenerates model_params.json + model_params.h
+python3 scripts/train_autoencoder.py  <serial_log> --topic cmd_vel    # regenerates ae_params.h
+```
+
+Until that log exists, `--synthetic N` regenerates **placeholder** Stage B weights by drawing N healthy samples from the topic's own model. This is what the committed weights are, and the generated header records it in a `PROVENANCE` line. It exists so the weights can be regenerated when the normalization changes; it is not a substitute for calibration.
+
+```bash
+python3 scripts/train_autoencoder.py --topic cmd_vel --synthetic 4000
+idf.py build                                       # constants are compiled in
+```
 
 ---
 
@@ -329,8 +383,11 @@ ros2 topic echo /diagnostics
 | Lifecycle node integration | done |
 | Multi-topic monitoring | done |
 | Silence watchdog + aggregation | done |
-| Mahalanobis baseline (Stage A) | done (active on device) |
-| Tiny autoencoder path (Stage B) | done (active on device, per-topic normalization; weights pending real-data retraining) |
+| Mahalanobis baseline (Stage A) | done (active on device; constants are synthetic placeholders) |
+| Tiny autoencoder path (Stage B) | done (active on device; sigma-standardized per-topic normalization, verified to put all three topics on one healthy point; weights are synthetic placeholders) |
+| On-device feature extraction | **not started** (features are computed host-side; see the scope note in the Abstract) |
+| Calibration pipeline wired to real traffic | **blocked** (firmware emits no parseable feature log; see Section 5.1) |
+| Evaluation with detector-independent ground truth | **not started** (see Section 6) |
 | Threshold / field calibration for deployment | ongoing |
 | S3 hardware measurements for paper | pending (currently testing on ESP32 + C6) |
 

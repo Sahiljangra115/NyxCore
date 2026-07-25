@@ -2,12 +2,14 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "NyxCore/Wraith: On-Device TinyML Anomaly Detection for XRCE-DDS Topic-Stream Health Monitoring on Microcontrollers"
 abstract: >-
-  Wraith is a compact embedded watchdog that runs as an independent micro-ROS
-  lifecycle node on an ESP32-S3 microcontroller. It monitors the behavioral
-  metadata of Micro XRCE-DDS topic streams (publish rate, jitter, payload
-  variance, sequence-gap rate) and infers ROS 2 middleware health in real time
-  with a sub-8 KB on-device model, publishing a continuous anomaly score to
-  /diagnostics.
+  Wraith is a compact embedded watchdog that runs as a micro-ROS lifecycle node
+  on an ESP32-S3 microcontroller. It scores the behavioral metadata of Micro
+  XRCE-DDS topic streams (publish rate, jitter, payload variance, sequence-gap
+  rate) and infers ROS 2 middleware health in real time with a sub-8 KB
+  on-device model, publishing a continuous anomaly score to /diagnostics.
+  Research prototype: anomaly scoring runs on-device, feature extraction is
+  currently host-side, and all model constants are synthetic placeholders
+  pending real-traffic calibration.
 type: software
 authors:
   - given-names: Sahil

@@ -2,9 +2,12 @@
 #define AUTOENCODER_H
 
 // Per-topic feature normalization bounds for the shared autoencoder.
-// Topics publish at different healthy baselines (20/10/50 Hz), so each maps
-// its features into the same [0,1] space before the shared forward pass;
-// healthy rate lands at 0.5 when range = 2x baseline.
+// Every feature is standardized by that topic's own mean and sigma: healthy
+// lands at 0.5 and +/- 6 sigma spans [0, 1]. All three topics therefore
+// present an identical healthy point to the shared forward pass, which is
+// what makes one set of weights valid for all of them.
+// norm_min is negative for features whose healthy mean sits near zero
+// (payload variance, gap rate). That is intended; the clamp bounds it.
 typedef struct {
     float norm_min[4];
     float norm_range[4];

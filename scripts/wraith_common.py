@@ -79,6 +79,11 @@ def mahalanobis_distance(model, x):
 
 def anomaly_level(model, distance):
     """Distance -> level, mirrors main/anomaly.c (0=OK, 1=WARN, 2=ERROR)."""
+    # NaN fails every >= comparison and would fall through to 0 (healthy).
+    # main/anomaly.c escalates instead; mirror that or the two disagree
+    # exactly on corrupted input.
+    if math.isnan(distance):
+        return 2
     if distance >= model["error_threshold"]:
         return 2
     if distance >= model["warn_threshold"]:
@@ -138,6 +143,9 @@ def ae_score(model, x, ae):
 
 
 def ae_level(score, ae):
+    # Same NaN escalation as main/autoencoder.c.
+    if math.isnan(score):
+        return 2
     if score >= ae["error_threshold"]:
         return 2
     if score >= ae["warn_threshold"]:
@@ -150,16 +158,68 @@ def level_for_dual(model, x, ae):
     return max(level_for(model, x), ae_level(ae_score(model, x, ae), ae))
 
 
-def ae_norm_for(model):
-    """Per-topic autoencoder normalization bounds, derived from the model mean.
+def silence_level(last_msg_t, now_t, monitor_start_t, last_level, timeout):
+    """Heartbeat verdict for one topic, mirrors multi_monitor_compute().
 
-    Rate range = 2x healthy baseline so healthy traffic lands at 0.5 for
-    every topic (a shared [0,1] input space is what lets one autoencoder
-    serve all topics). Jitter/var/gap use fixed physical ranges.
+    Returns (level, timed_out). `last_msg_t` is None when no message has
+    arrived yet, in which case the wait is measured from monitor start.
+    Units are the caller's (seconds or microseconds), as long as `timeout`
+    matches. Firmware compares strictly greater-than, so a topic exactly at
+    the timeout is still considered alive.
+
+    All three evaluators used to reimplement this inline, which meant a test
+    could report 100% while agreeing only with its own copy of the rule.
     """
+    if last_msg_t is not None:
+        elapsed = now_t - last_msg_t
+        timed_out = elapsed > timeout
+        return (2 if timed_out else last_level), timed_out
+    waited = now_t - monitor_start_t
+    timed_out = waited > timeout
+    return (2 if timed_out else last_level), timed_out
+
+
+# Half-width, in sigmas, of the autoencoder's unclamped input window. Stage A
+# calls 5 sigma an ERROR, so 6 leaves the whole decision band inside the
+# window and saturates only where the verdict is already unambiguous.
+AE_NORM_SIGMA_SPAN = 6.0
+
+
+def model_sigma(model):
+    """Marginal std dev per feature, from the inverse covariance diagonal.
+
+    ponytail: assumes a near-diagonal inv_cov, which is what calibration
+    currently produces. Invert the full matrix and take sqrt of the diagonal
+    if real calibration ever yields strong cross-correlations.
+    """
+    return [1.0 / math.sqrt(model["inv_cov"][i][i]) for i in range(4)]
+
+
+def ae_norm_for(model):
+    """Per-topic autoencoder normalization bounds, derived from the model.
+
+    Every feature is standardized by the topic's own mean and sigma:
+    healthy sits at 0.5 and +/- AE_NORM_SIGMA_SPAN sigma spans [0, 1]. That
+    puts ALL THREE topics on an identical healthy point in input space,
+    which is the property that makes one shared autoencoder defensible.
+
+    The previous scheme standardized only the rate (range = 2x baseline) and
+    left jitter/var/gap on fixed physical ranges. Rate did land at 0.5, but
+    jitter did not: healthy normalized to 0.075 / 0.100 / 0.025 for
+    cmd_vel / scan / odom, so the three topics sat in different
+    reconstruction regimes. Measured healthy scores were 1.4e-12, 7.3e-4 and
+    2.9e-3, the last being 29% of the WARN threshold on perfectly healthy
+    traffic. The shared model was only nominally shared.
+
+    NOTE: norm_min goes negative for features whose healthy mean is near
+    zero (payload variance, gap rate). That is intended and the firmware
+    handles it; the clamp in autoencoder_score() still bounds the result.
+    """
+    sigma = model_sigma(model)
+    span = AE_NORM_SIGMA_SPAN
     return {
-        "norm_min": [0.0, 0.0, 0.0, 0.0],
-        "norm_range": [2.0 * model["mean"][0], 20.0, 1000.0, 1.0],
+        "norm_min": [model["mean"][i] - span * sigma[i] for i in range(4)],
+        "norm_range": [2.0 * span * sigma[i] for i in range(4)],
     }
 
 
@@ -226,8 +286,24 @@ if __name__ == "__main__":
     # Stage B mirror: healthy mean scores OK, gross anomaly flags, all topics
     ae = load_ae_params()
     assert len(ae["enc_weights"]) == 3 and len(ae["dec_weights"]) == 4
+    healthy_scores = []
     for topic, mod in models.items():
-        assert ae_level(ae_score(mod, mod["mean"], ae), ae) == 0, topic
+        # Normalization must put every topic on the SAME healthy point,
+        # otherwise "one shared autoencoder" is not actually shared.
+        assert all(abs(v - 0.5) < 1e-6 for v in ae_normalize(mod, mod["mean"])), topic
+        s = ae_score(mod, mod["mean"], ae)
+        healthy_scores.append(s)
+        assert ae_level(s, ae) == 0, topic
         gross = [mod["mean"][0] * 0.2, 85.0, 2000.0, 0.75]
         assert level_for_dual(mod, gross, ae) == 2, topic
+    assert max(healthy_scores) - min(healthy_scores) < 1e-9, healthy_scores
+    # NaN escalates in both stages, same as the firmware
+    nan_x = [float("nan"), m["mean"][1], m["mean"][2], m["mean"][3]]
+    assert anomaly_level(m, mahalanobis_distance(m, nan_x)) == 2
+    assert ae_level(ae_score(m, nan_x, ae), ae) == 2
+    # Silence helper: strictly-greater-than timeout, start-time fallback
+    assert silence_level(9, 12, 0, 0, 3) == (0, False)
+    assert silence_level(9, 13, 0, 0, 3) == (2, True)
+    assert silence_level(None, 3, 0, 0, 3) == (0, False)
+    assert silence_level(None, 4, 0, 0, 3) == (2, True)
     print("wraith_common self-check OK")

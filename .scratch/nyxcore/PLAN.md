@@ -17,7 +17,7 @@ strengthens the evidence for it or gets cut.
 
 Done and real (updated 2026-07-04, see DECISIONS.md for rationale):
 - Full firmware pipeline: micro-ROS lifecycle node, Stage A Mahalanobis,
-  Stage B tiny autoencoder (4-3-4, ~100 params, hand-rolled C forward
+  Stage B tiny autoencoder (4-3-4, 31 params / 124 B, hand-rolled C forward
   pass, no inference framework), multi-topic aggregation, silence
   watchdog. Phases 0 through 6 complete.
 - 2026-07-04 review fixes: Stage B now WIRED ON-DEVICE with per-topic
@@ -31,17 +31,47 @@ Done and real (updated 2026-07-04, see DECISIONS.md for rationale):
 - Hardware truth: paper target is ESP32-S3; sdkconfig currently targets
   plain esp32; test boards on hand are ESP32 + C6. All S3 numbers must be
   measured on S3 before submission (README Section 4).
-- Synthetic benchmark: ~99.6% 3-class accuracy per topic, 31/31 on
-  silence scenarios. Honest caveat already recorded: synthetic only.
+- Synthetic benchmark: ~99.6% 3-class accuracy per topic for Stage A
+  alone, ~94.5% for the dual-stage path the firmware actually runs,
+  31/31 on silence scenarios. Read all three as regression checks, not
+  results: the samples come from the detector's own means, the fault
+  sizes are chosen relative to its own thresholds, and the silence
+  scenario checks a Python helper against a hand-written expectation
+  rather than the firmware C. See DECISIONS.md D13/D13a/D13b.
 - Live test exists: 96.2% internal consistency but only 52.6% exact
   match against coarse ground truth. Detector is over-aggressive,
   escalates warn-level disturbance to error.
 
-Not done (this is the research gap, and it is exactly one gap):
-- No real-data calibration. Model constants and thresholds come from
-  synthetic distributions. The 52.6% number is the symptom.
-- No real fault campaign, no latency and memory numbers on hardware,
-  no baseline comparison, no paper draft.
+Not done (updated 2026-07-25; the audit found three gaps, not one):
+
+1. No real-data calibration. Model constants and thresholds come from
+   synthetic distributions. The 52.6% number is the symptom. Worse, the
+   calibration path has no live input at all: compute_mahalanobis.py and
+   train_autoencoder.py parse serial lines of the form
+   "wraith: Rate: ... | Jitter: ... | Var: ... | Gap: ..." and the
+   firmware emits no such line. Either add that log line to the feature
+   callback, or repoint both scripts at recorded bags. Until one of the
+   two happens, calibration is not merely un-run, it is un-runnable.
+   Partial mitigation 2026-07-25: `train_autoencoder.py --synthetic N`
+   can regenerate PLACEHOLDER weights without a log, which is what
+   unblocked the D2a normalization fix. Stage A has no equivalent and
+   still cannot be regenerated at all. This does not close the gap.
+2. CLOSED 2026-07-25. Campaign labels now come from fixed design bands
+   (`fault_schedule.CAMPAIGN_WARN_SIGMA` / `CAMPAIGN_ERROR_SIGMA`), not
+   from the model's live thresholds, so recalibration no longer rewrites
+   ground truth. A self-check greps the generator to keep the coupling
+   from returning. See DECISIONS.md D13a. What REMAINS open: the traffic
+   is still Gaussian noise around the model's own mean, so the campaign
+   tests the detector against a distribution it defined. Only real bags
+   fix that.
+3. No on-device feature extraction. The MCU is an independent scorer,
+   not an independent observer; the host computes the 4-D vectors and
+   publishes them. The full "structurally resistant to host degradation"
+   claim in the paper depends on closing this. Until then the honest
+   claim is on-device scoring plus a silence watchdog.
+
+Also outstanding: no latency and memory numbers on S3 hardware, no
+baseline comparison, no paper draft.
 
 Conclusion: the build phase is over. NyxCore is now an experiments and
 writing project. Do not write more firmware features. Every remaining
@@ -132,6 +162,9 @@ a good protocol.
    truth must move from 52.6% to at least 85% before Phase R3. If it
    does not, the feature vector is the suspect (investigate window
    size and normalization bounds before touching model size).
+   Precondition added 2026-07-25: this gate is only meaningful once
+   gap 2 above is closed. Chasing 85% against labels derived from the
+   detector's own thresholds tunes the detector to agree with itself.
 
 ### Phase R3: Fault campaign and measurements (2 weeks)
 

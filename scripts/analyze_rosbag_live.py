@@ -99,12 +99,10 @@ def main():
             # recompute expected aggregate level from current state
             agg = 0
             for short in ["cmd_vel", "scan", "odom"]:
-                if last_msg_us[short] > 0:
-                    elapsed_us = now_us - last_msg_us[short]
-                    lvl = 2 if elapsed_us > HEARTBEAT_TIMEOUT_US else last_level[short]
-                else:
-                    waited_us = now_us - monitor_start_us
-                    lvl = 2 if waited_us > HEARTBEAT_TIMEOUT_US else 0
+                lvl, _ = wraith_common.silence_level(
+                    last_msg_us[short] or None, now_us, monitor_start_us,
+                    last_level[short] if last_msg_us[short] > 0 else 0,
+                    HEARTBEAT_TIMEOUT_US)
                 agg = max(agg, lvl)
 
             observed = msg.level

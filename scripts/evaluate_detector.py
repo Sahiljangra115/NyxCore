@@ -3,15 +3,24 @@
 Synthetic evaluation harness for Wraith anomaly logic.
 
 What it tests:
-1) Per-topic feature anomaly classification (clean/warn/error) using current
-   Mahalanobis models and thresholds (loaded from scripts/model_params.json).
+1) Per-topic feature anomaly classification (clean/warn/error), reported for
+   Stage A alone AND for the dual-stage path the firmware actually runs
+   (max of Mahalanobis and autoencoder). Reporting only Stage A overstated
+   the deployed detector by ~5 points.
 2) Heartbeat silence detection behavior (> heartbeat timeout).
 
-CAVEAT (do not cite these numbers as detector accuracy): the test samples are
-generated from the same means the detector uses, with fault magnitudes chosen
-relative to the detection thresholds. That makes this a CIRCULAR sanity check
-of the scoring code, not an evaluation. Real accuracy numbers must come from
-the fault campaign against real (or at least independently generated) traffic.
+CAVEAT (do not cite any number here as detector accuracy):
+
+- The per-topic samples are generated from the same means the detector uses,
+  with fault magnitudes chosen relative to the detection thresholds. That is
+  a CIRCULAR sanity check of the scoring code, not an evaluation.
+- The heartbeat scenario checks wraith_common.silence_level() against a
+  hand-written expectation. It exercises the shared Python helper, NOT the C
+  in multi_monitor.c, so it cannot catch a firmware/Python divergence.
+
+Real accuracy numbers must come from a campaign whose ground truth is
+independent of the detector's own thresholds. That campaign does not exist
+yet; see the caveat in evaluate_fault_campaign.py.
 """
 
 import random
@@ -20,9 +29,15 @@ import wraith_common
 from wraith_common import HEARTBEAT_TIMEOUT_US
 
 MODELS = wraith_common.load_models()
+AE = wraith_common.load_ae_params()
+
+SCORERS = {
+    "stage A only": lambda model, x: wraith_common.level_for(model, x),
+    "both stages (deployed)": lambda model, x: wraith_common.level_for_dual(model, x, AE),
+}
 
 
-def run_per_topic_test(samples_per_topic: int = 3000, seed: int = 42):
+def run_per_topic_test(scorer, samples_per_topic: int = 3000, seed: int = 42):
     random.seed(seed)
 
     noise_clean = [0.7, 0.2, 3.0, 0.02]
@@ -62,7 +77,7 @@ def run_per_topic_test(samples_per_topic: int = 3000, seed: int = 42):
                 for i, s in enumerate(noise_error):
                     x[i] += random.gauss(0, s)
 
-            yp = wraith_common.level_for(model, x)
+            yp = scorer(model, x)
 
             y_true.append(cls)
             y_pred.append(yp)
@@ -123,16 +138,12 @@ def run_heartbeat_silence_test():
             last_msg_us["scan"] = now_us
             last_level["scan"] = 0
 
-        # aggregate level logic (mirrors multi_monitor_compute silence behavior)
+        # aggregate level via the shared helper (mirrors multi_monitor_compute)
         agg_level = 0
         for topic in ["cmd_vel", "scan", "odom"]:
-            if last_msg_us[topic] > 0:
-                elapsed_us = now_us - last_msg_us[topic]
-                topic_level = 2 if elapsed_us > HEARTBEAT_TIMEOUT_US else last_level[topic]
-            else:
-                waited_us = now_us - monitor_start_us
-                topic_level = 2 if waited_us > HEARTBEAT_TIMEOUT_US else last_level[topic]
-
+            topic_level, _ = wraith_common.silence_level(
+                last_msg_us[topic] or None, now_us, monitor_start_us,
+                last_level[topic], HEARTBEAT_TIMEOUT_US)
             agg_level = max(agg_level, topic_level)
 
         expected_level = 2 if (13 <= t_s <= 14) else 0
@@ -150,19 +161,24 @@ def run_heartbeat_silence_test():
 
 
 def main():
-    per_topic = run_per_topic_test()
-    silence = run_heartbeat_silence_test()
-
     print("=== Synthetic per-topic anomaly test (sanity check, see docstring caveat) ===")
-    for topic, r in per_topic.items():
-        print(
-            f"{topic:7s} | exact-3class-acc={r['acc']*100:5.2f}% | "
-            f"anomaly_F1={r['f1']:.3f} | precision={r['precision']:.3f} recall={r['recall']:.3f} | "
-            f"FP={r['fp']} FN={r['fn']}"
-        )
-        print(f"  CM rows=true(0/1/2), cols=pred(0/1/2): {r['cm']}")
+    print("NOT detector accuracy: ground truth is generated from the detector's")
+    print("own means and thresholds. Circular by construction.\n")
+    for label, scorer in SCORERS.items():
+        print(f"-- {label} --")
+        for topic, r in run_per_topic_test(scorer).items():
+            print(
+                f"{topic:7s} | exact-3class-acc={r['acc']*100:5.2f}% | "
+                f"anomaly_F1={r['f1']:.3f} | precision={r['precision']:.3f} recall={r['recall']:.3f} | "
+                f"FP={r['fp']} FN={r['fn']}"
+            )
+            print(f"  CM rows=true(0/1/2), cols=pred(0/1/2): {r['cm']}")
+        print()
 
-    print("\n=== Heartbeat silence scenario ===")
+    silence = run_heartbeat_silence_test()
+    print("=== Heartbeat silence scenario ===")
+    print("Checks wraith_common.silence_level() against a hand-written expectation.")
+    print("Does not execute the firmware C, so it cannot catch a C/Python divergence.")
     for t_s, scan_last_s, agg, exp in silence["trace"]:
         if t_s in [9, 10, 11, 12, 13, 14, 15]:
             print(f"t={t_s:2d}s | scan_last={scan_last_s:4.1f}s | agg_level={agg} | expected={exp}")

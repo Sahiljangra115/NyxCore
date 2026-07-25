@@ -1,32 +1,33 @@
 #ifndef AE_PARAMS_H
 #define AE_PARAMS_H
 
-// Autoencoder (Stage B) trained constants, float32.
-// Weights are shared across topics; per-topic normalization bounds live in
-// model_params.h (generated alongside the Mahalanobis models).
+// Autoencoder (Stage B) trained constants, float32. 31 parameters, 124 B.
+// Weights are shared across topics; per-topic normalization bounds
+// live in model_params.h (generated alongside the Mahalanobis models).
+// Every feature is sigma-standardized there, so all three topics present
+// the same healthy point (0.5 in all four dims) to this one model.
 //
 // GENERATED FILE -- do not hand-edit.
 // Regenerate with: python3 scripts/train_autoencoder.py <log> --topic <name>
 //
-// NOTE: current weights are synthetic placeholders trained on mock
-// calibration traffic. Retrain on real per-topic features in Phase R2.
+// PROVENANCE: SYNTHETIC PLACEHOLDER, 4000 Gaussian samples drawn from the cmd_vel model (seed 42). Not real traffic. Retrain on measured features before quoting any result.
 
 static const float enc_weights[3][4] = {
-    {-0.644980f, 0.237093f, 0.207535f, -0.266281f},
-    {-0.175836f, -0.330293f, 0.183678f, 0.358405f},
-    {0.267053f, 0.062360f, 0.312296f, 0.453631f},
+    {0.146315f, 0.342735f, 0.064723f, -1.102143f},
+    {0.456795f, 0.736701f, -0.032926f, 0.234180f},
+    {0.243804f, -0.524699f, 1.007155f, 0.133276f},
 };
-static const float enc_bias[3] = {-0.525121f, -0.478903f, -0.023518f};
+static const float enc_bias[3] = {0.379316f, -0.279018f, 0.083960f};
 
 static const float dec_weights[4][3] = {
-    {-0.680519f, -0.545555f, -0.148472f},
-    {-0.159786f, 0.178561f, 0.016624f},
-    {0.172769f, -0.201931f, 0.359315f},
-    {-0.640382f, 0.367240f, -0.211682f},
+    {0.136516f, 0.796077f, 0.433211f},
+    {0.190317f, 0.993763f, -0.232277f},
+    {0.177490f, 0.268236f, 1.040037f},
+    {-0.839146f, 0.431102f, 0.046004f},
 };
-static const float dec_bias[4] = {-0.235773f, 0.059210f, -0.030713f, -0.216515f};
+static const float dec_bias[4] = {-0.033111f, 0.199446f, -0.111047f, 0.395941f};
 
-static const float AE_WARN_THRESHOLD = 0.010000f;
-static const float AE_ERROR_THRESHOLD = 0.030000f;
+static const float AE_WARN_THRESHOLD = 0.024169f;
+static const float AE_ERROR_THRESHOLD = 0.040401f;
 
 #endif // AE_PARAMS_H
